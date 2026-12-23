@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Xà Bông Handmade ✓| Merry Christmas</title>
+    <title>Xà Bông Handmade ✓ - Trường THPT Tân Kỳ 3 | Merry Christmas</title>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,12 +111,8 @@
                 transform: translate3d(0, -10vh, 0) rotate(0deg);
                 opacity: 0;
             }
-            10% {
-                opacity: 0.92;
-            }
-            90% {
-                opacity: 0.85;
-            }
+            10% { opacity: 0.92; }
+            90% { opacity: 0.85; }
             100% {
                 transform: translate3d(var(--drift, 45px), 108vh, 0) rotate(360deg);
                 opacity: 0;
@@ -157,25 +153,13 @@
 
         /* ================= GPU-ACCELERATED KEYFRAME ANIMATIONS ================= */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translate3d(0, 22px, 0);
-            }
-            to {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-            }
+            from { opacity: 0; transform: translate3d(0, 22px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale3d(0.93, 0.93, 1) translate3d(0, 12px, 0);
-            }
-            to {
-                opacity: 1;
-                transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
-            }
+            from { opacity: 0; transform: scale3d(0.93, 0.93, 1) translate3d(0, 12px, 0); }
+            to { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
         }
 
         @keyframes shimmerSweep {
@@ -184,23 +168,13 @@
         }
 
         @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 4px 14px rgba(198, 40, 40, 0.32);
-            }
-            50% {
-                box-shadow: 0 8px 24px rgba(198, 40, 40, 0.58);
-            }
+            0%, 100% { box-shadow: 0 4px 14px rgba(198, 40, 40, 0.32); }
+            50% { box-shadow: 0 8px 24px rgba(198, 40, 40, 0.58); }
         }
 
         @keyframes flamePulse {
-            0%, 100% {
-                transform: scale3d(1, 1, 1);
-                box-shadow: 0 0 8px rgba(198, 40, 40, 0.45);
-            }
-            50% {
-                transform: scale3d(1.06, 1.06, 1);
-                box-shadow: 0 0 18px rgba(200, 155, 43, 0.85);
-            }
+            0%, 100% { transform: scale3d(1, 1, 1); box-shadow: 0 0 8px rgba(198, 40, 40, 0.45); }
+            50% { transform: scale3d(1.06, 1.06, 1); box-shadow: 0 0 18px rgba(200, 155, 43, 0.85); }
         }
 
         @keyframes cartBounce {
@@ -217,25 +191,22 @@
         .animate-fade-up {
             animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-
         .delay-1 { animation-delay: 0.08s; }
         .delay-2 { animation-delay: 0.16s; }
         .delay-3 { animation-delay: 0.24s; }
 
-        /* Scroll Reveal Utility */
         .reveal-item {
             opacity: 0;
             transform: translate3d(0, 20px, 0);
             transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
-
         .reveal-item.is-visible {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
 
-        /* Toast Notification */
+        /* Toast Notification (góc phải dưới) */
         .toast-notification {
             position: fixed;
             bottom: 24px;
@@ -256,11 +227,281 @@
             transform: translate3d(0, 20px, 0) scale(0.95);
             pointer-events: none;
             transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: calc(100vw - 32px);
         }
-
         .toast-notification.show {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* ================= POPUP THÔNG BÁO ĐÃ MUA (GÓC TRÁI DƯỚI) ================= */
+        .purchase-popup {
+            position: fixed;
+            left: 16px;
+            bottom: 20px;
+            z-index: 950;
+            max-width: 310px;
+            width: calc(100vw - 32px);
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--xmas-green);
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translate3d(-24px, 20px, 0) scale(0.95);
+            pointer-events: none;
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .purchase-popup.show {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            pointer-events: auto;
+        }
+
+        .purchase-popup:hover {
+            border-color: var(--xmas-red);
+            box-shadow: 0 16px 36px rgba(183, 28, 28, 0.2);
+        }
+
+        .purchase-popup-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border-light);
+        }
+
+        .purchase-popup-content {
+            flex: 1;
+            min-width: 0;
+            padding-right: 14px;
+        }
+
+        .purchase-popup-badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--xmas-green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        [data-theme="dark"] .purchase-popup-badge {
+            color: #81C784;
+        }
+
+        .purchase-popup-dot {
+            width: 6px;
+            height: 6px;
+            background: #43A047;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 6px #43A047;
+        }
+
+        .purchase-popup-text {
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--text-main);
+        }
+
+        .purchase-popup-text strong {
+            color: var(--xmas-red);
+        }
+
+        [data-theme="dark"] .purchase-popup-text strong {
+            color: var(--xmas-gold);
+        }
+
+        .purchase-popup-time {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .purchase-popup-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .purchase-popup-close:hover {
+            color: var(--xmas-red);
+        }
+
+        @media (max-width: 640px) {
+            .purchase-popup {
+                left: 10px;
+                bottom: 12px;
+                max-width: 280px;
+                padding: 9px 10px;
+            }
+        }
+
+
+        /* ================= CHỦ ĐỀ ĐA MÙA (BOTANICAL & TẾT 2027) ================= */
+        [data-season="botanical"] {
+            --bg-color: #F4F8F4;
+            --surface-color: #FFFFFF;
+            --surface-elevated: #F9FCF9;
+            --header-bg: rgba(244, 248, 244, 0.92);
+            --text-main: #18291F;
+            --text-muted: #4C6858;
+            --primary: #2E6F40;
+            --accent: #2E6F40;
+            --accent-hover: #245A33;
+            --accent-soft: #E3F1E7;
+            --accent-soft-text: #1F512D;
+            --xmas-red: #2E6F40;
+            --xmas-green: #5B8C5A;
+            --xmas-gold: #A98E4B;
+            --border-color: #CDE0D2;
+            --border-light: #E4EFE6;
+            --tag-bg: #EEF5EF;
+        }
+        [data-season="botanical"][data-theme="dark"] {
+            --bg-color: #0E1913;
+            --surface-color: #16261E;
+            --surface-elevated: #1D3127;
+            --header-bg: rgba(14, 25, 19, 0.92);
+            --text-main: #EDF6F0;
+            --text-muted: #A6C2B2;
+            --primary: #52B788;
+            --accent: #52B788;
+            --accent-hover: #74C69D;
+            --accent-soft: rgba(82, 183, 136, 0.18);
+            --accent-soft-text: #95D5B2;
+            --xmas-red: #52B788;
+            --xmas-green: #74C69D;
+            --xmas-gold: #D4B46A;
+            --border-color: #274134;
+            --border-light: #1E3228;
+            --tag-bg: #1A2D24;
+        }
+
+        [data-season="tet"] {
+            --bg-color: #FFF8EE;
+            --surface-color: #FFFFFF;
+            --surface-elevated: #FFFDF8;
+            --header-bg: rgba(255, 248, 238, 0.93);
+            --text-main: #3A140F;
+            --text-muted: #7C4F45;
+            --primary: #C62828;
+            --accent: #D84315;
+            --accent-hover: #BF360C;
+            --accent-soft: #FFF0DB;
+            --accent-soft-text: #B71C1C;
+            --xmas-red: #C62828;
+            --xmas-green: #D49A00;
+            --xmas-gold: #E0A800;
+            --border-color: #F2D7A8;
+            --border-light: #F9EAD0;
+            --tag-bg: #FFF4E1;
+        }
+        [data-season="tet"][data-theme="dark"] {
+            --bg-color: #1F0D0B;
+            --surface-color: #2E1512;
+            --surface-elevated: #3A1C18;
+            --header-bg: rgba(31, 13, 11, 0.93);
+            --text-main: #FFF5E6;
+            --text-muted: #DFBFB0;
+            --primary: #FF5252;
+            --accent: #FFAB00;
+            --accent-hover: #FFC400;
+            --accent-soft: rgba(255, 171, 0, 0.18);
+            --accent-soft-text: #FFD54F;
+            --xmas-red: #FF6E6E;
+            --xmas-green: #FFD54F;
+            --xmas-gold: #FFD54F;
+            --border-color: #542B24;
+            --border-light: #3E1F1A;
+            --tag-bg: #351916;
+        }
+
+        .season-select-pill {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 99px;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            cursor: pointer;
+            outline: none;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+        .season-select-pill:hover {
+            border-color: var(--xmas-gold);
+        }
+
+        /* ================= MOBILE BOTTOM SHEET CHỌN PHIÊN BẢN ================= */
+        .mobile-variant-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 12, 10, 0.55);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1250;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .mobile-variant-overlay.open {
+            display: flex;
+        }
+        .mobile-variant-sheet {
+            width: 100%;
+            max-width: 520px;
+            background: var(--surface-color);
+            border-top: 3px solid var(--xmas-green);
+            border-radius: 22px 22px 0 0;
+            padding: 16px 18px 24px 18px;
+            box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.28);
+            animation: slideUpSheet 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        @keyframes slideUpSheet {
+            from { transform: translate3d(0, 100%, 0); }
+            to { transform: translate3d(0, 0, 0); }
+        }
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 99px;
+            margin: 0 auto 12px auto;
+        }
+        .sheet-close-btn {
+            background: var(--tag-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* Top Header */
@@ -285,18 +526,12 @@
         }
 
         @media (min-width: 768px) {
-            .header-container {
-                padding: 12px 24px;
-            }
+            .header-container { padding: 12px 24px; }
         }
-
         @media (min-width: 1024px) {
-            .header-container {
-                padding: 14px 32px;
-            }
+            .header-container { padding: 14px 32px; }
         }
 
-        /* Hàng trên: Lời chào & Đồng hồ thời gian thực */
         .realtime-widget-row {
             display: flex;
             justify-content: center;
@@ -304,6 +539,8 @@
             width: 100%;
             padding-bottom: 6px;
             border-bottom: 1px solid var(--border-light);
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .realtime-widget {
@@ -321,10 +558,7 @@
         }
 
         @media (min-width: 768px) {
-            .realtime-widget {
-                font-size: 12.5px;
-                padding: 5px 14px;
-            }
+            .realtime-widget { font-size: 12.5px; padding: 5px 14px; }
         }
 
         .greeting-text {
@@ -332,14 +566,9 @@
             color: var(--xmas-green);
             white-space: nowrap;
         }
+        [data-theme="dark"] .greeting-text { color: var(--xmas-gold); }
 
-        [data-theme="dark"] .greeting-text {
-            color: var(--xmas-gold);
-        }
-
-        .clock-divider {
-            color: var(--border-color);
-        }
+        .clock-divider { color: var(--border-color); }
 
         .clock-datetime {
             font-weight: 600;
@@ -348,7 +577,35 @@
             white-space: nowrap;
         }
 
-        /* Hàng dưới: Logo, Menu, Nút Sáng/Tối & Giỏ hàng */
+        /* Đồng hồ đếm ngược đến giờ Livestream 20:00 */
+        .livestream-countdown-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(198, 40, 40, 0.3);
+            color: var(--xmas-red);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        [data-theme="dark"] .livestream-countdown-pill {
+            color: #FF8A80;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--xmas-red);
+            box-shadow: 0 0 8px var(--xmas-red);
+            animation: flamePulse 1.4s infinite;
+        }
+
         .header-main-row {
             display: flex;
             justify-content: space-between;
@@ -366,14 +623,10 @@
             align-items: center;
             gap: 8px;
             line-height: 1.25;
-            transition: transform 0.25s ease;
             flex-shrink: 1;
             min-width: 0;
         }
-
-        @media (min-width: 768px) {
-            .logo { font-size: 16.5px; gap: 10px; }
-        }
+        @media (min-width: 768px) { .logo { font-size: 16.5px; gap: 10px; } }
 
         .logo-school-img {
             width: 34px;
@@ -385,12 +638,8 @@
             flex-shrink: 0;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         }
-
         @media (min-width: 768px) {
-            .logo-school-img {
-                width: 40px;
-                height: 40px;
-            }
+            .logo-school-img { width: 40px; height: 40px; }
         }
 
         .logo-brand-stack {
@@ -415,16 +664,8 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        @media (min-width: 768px) {
-            .logo-school-sub {
-                font-size: 11.5px;
-            }
-        }
-
-        [data-theme="dark"] .logo-school-sub {
-            color: var(--xmas-gold);
-        }
+        @media (min-width: 768px) { .logo-school-sub { font-size: 11.5px; } }
+        [data-theme="dark"] .logo-school-sub { color: var(--xmas-gold); }
 
         .verified-badge-icon {
             display: inline-flex;
@@ -442,7 +683,6 @@
             box-shadow: 0 2px 6px rgba(29, 161, 242, 0.35);
             flex-shrink: 0;
         }
-
         @media (min-width: 768px) {
             .verified-badge-icon { width: 16px; height: 16px; font-size: 10px; }
         }
@@ -454,12 +694,7 @@
             font-size: 14px;
             font-weight: 600;
         }
-
-        @media (min-width: 1160px) {
-            .nav-links {
-                display: flex;
-            }
-        }
+        @media (min-width: 1160px) { .nav-links { display: flex; } }
 
         .nav-links a {
             text-decoration: none;
@@ -468,7 +703,6 @@
             padding-bottom: 2px;
             transition: var(--transition);
         }
-
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -479,14 +713,8 @@
             background: linear-gradient(90deg, var(--xmas-red), var(--xmas-gold));
             transition: width 0.3s ease;
         }
-
-        .nav-links a:hover {
-            color: var(--xmas-red);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
+        .nav-links a:hover { color: var(--xmas-red); }
+        .nav-links a:hover::after { width: 100%; }
 
         .header-actions {
             display: flex;
@@ -494,12 +722,8 @@
             gap: 6px;
             flex-shrink: 0;
         }
+        @media (min-width: 768px) { .header-actions { gap: 10px; } }
 
-        @media (min-width: 768px) {
-            .header-actions { gap: 10px; }
-        }
-
-        /* Nút Sáng/Tối gọn chỉ giữ lại icon */
         .theme-toggle-btn {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -516,15 +740,9 @@
             transition: var(--transition);
             flex-shrink: 0;
         }
-
         @media (min-width: 768px) {
-            .theme-toggle-btn {
-                width: 38px;
-                height: 38px;
-                font-size: 16px;
-            }
+            .theme-toggle-btn { width: 38px; height: 38px; font-size: 16px; }
         }
-
         .theme-toggle-btn:hover {
             border-color: var(--xmas-gold);
             background: var(--accent-soft);
@@ -544,29 +762,28 @@
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
             transition: var(--transition);
-            padding: 0 12px;
+            padding: 0 11px;
             border-radius: 99px;
             white-space: nowrap;
             box-shadow: var(--card-shadow);
             flex-shrink: 0;
         }
-
         @media (min-width: 768px) {
-            .icon-btn {
-                height: 38px;
-                padding: 0 16px;
-                font-size: 13px;
-                gap: 8px;
-            }
+            .icon-btn { height: 38px; padding: 0 14px; font-size: 13px; gap: 7px; }
         }
-
         .icon-btn:hover {
             border-color: var(--xmas-red);
             transform: translateY(-1px);
         }
-
         .icon-btn.bounce {
             animation: cartBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .orders-btn-label {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .orders-btn-label { display: inline; }
         }
 
         .cart-badge {
@@ -580,13 +797,8 @@
         }
 
         /* Views management */
-        .view-section {
-            display: none;
-        }
-        .view-section.active {
-            display: block;
-            animation: fadeInUp 0.45s ease both;
-        }
+        .view-section { display: none; }
+        .view-section.active { display: block; animation: fadeInUp 0.45s ease both; }
 
         /* Breadcrumb */
         .breadcrumb-container {
@@ -601,19 +813,9 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-
-        @media (min-width: 768px) {
-            .breadcrumb-container { padding: 18px 24px 0 24px; font-size: 13px; }
-        }
-
-        @media (min-width: 1024px) {
-            .breadcrumb-container { padding: 20px 32px 0 32px; }
-        }
-
-        .breadcrumb-container span {
-            color: var(--text-main);
-            font-weight: 600;
-        }
+        @media (min-width: 768px) { .breadcrumb-container { padding: 18px 24px 0 24px; font-size: 13px; } }
+        @media (min-width: 1024px) { .breadcrumb-container { padding: 20px 32px 0 32px; } }
+        .breadcrumb-container span { color: var(--text-main); font-weight: 600; }
 
         /* Main Content Layout */
         .main-container {
@@ -621,22 +823,11 @@
             margin: 0 auto;
             padding: 16px 16px 36px 16px;
         }
+        @media (min-width: 768px) { .main-container { padding: 20px 24px 48px 24px; } }
+        @media (min-width: 1024px) { .main-container { padding: 24px 32px 60px 32px; } }
 
-        @media (min-width: 768px) {
-            .main-container { padding: 20px 24px 48px 24px; }
-        }
-
-        @media (min-width: 1024px) {
-            .main-container { padding: 24px 32px 60px 32px; }
-        }
-
-        .page-title-box {
-            margin-bottom: 16px;
-        }
-
-        @media (min-width: 768px) {
-            .page-title-box { margin-bottom: 20px; }
-        }
+        .page-title-box { margin-bottom: 16px; }
+        @media (min-width: 768px) { .page-title-box { margin-bottom: 20px; } }
 
         .page-title-box h1 {
             font-size: 26px;
@@ -648,27 +839,12 @@
             gap: 8px;
             color: var(--xmas-red);
         }
+        [data-theme="dark"] .page-title-box h1 { color: #FF8A80; }
+        @media (min-width: 768px) { .page-title-box h1 { font-size: 34px; } }
+        @media (min-width: 1024px) { .page-title-box h1 { font-size: 42px; } }
 
-        [data-theme="dark"] .page-title-box h1 {
-            color: #FF8A80;
-        }
-
-        @media (min-width: 768px) {
-            .page-title-box h1 { font-size: 34px; }
-        }
-
-        @media (min-width: 1024px) {
-            .page-title-box h1 { font-size: 42px; }
-        }
-
-        .page-title-box p {
-            color: var(--text-muted);
-            font-size: 13px;
-        }
-
-        @media (min-width: 768px) {
-            .page-title-box p { font-size: 14px; }
-        }
+        .page-title-box p { color: var(--text-muted); font-size: 13px; }
+        @media (min-width: 768px) { .page-title-box p { font-size: 14px; } }
 
         /* Search Bar Banner */
         .search-banner {
@@ -684,7 +860,6 @@
             box-shadow: var(--card-shadow);
             transition: var(--transition);
         }
-
         @media (min-width: 1024px) {
             .search-banner {
                 flex-direction: row;
@@ -704,10 +879,7 @@
             letter-spacing: 0.5px;
             margin-bottom: 2px;
         }
-
-        [data-theme="dark"] .search-banner-label {
-            color: var(--xmas-gold);
-        }
+        [data-theme="dark"] .search-banner-label { color: var(--xmas-gold); }
 
         .search-input-group {
             display: flex;
@@ -720,12 +892,10 @@
             gap: 10px;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
-
         .search-input-group:focus-within {
             border-color: var(--xmas-red);
             box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.16);
         }
-
         .search-input-group input {
             border: none;
             background: none;
@@ -745,22 +915,18 @@
             font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
             transition: var(--transition);
             white-space: nowrap;
         }
-
         .search-btn:hover {
             background: var(--xmas-green);
             color: #FFFFFF;
             transform: translateY(-1px);
         }
-
-        .search-btn:active {
-            transform: translateY(0) scale(0.98);
-        }
+        .search-btn:active { transform: translateY(0) scale(0.98); }
 
         /* Catalog Layout */
         .catalog-layout {
@@ -768,7 +934,6 @@
             grid-template-columns: 1fr;
             gap: 20px;
         }
-
         @media (min-width: 1024px) {
             .catalog-layout {
                 grid-template-columns: 270px 1fr 350px;
@@ -786,10 +951,7 @@
             box-shadow: var(--card-shadow);
             transition: var(--transition);
         }
-
-        @media (min-width: 768px) {
-            .filter-card { padding: 20px; }
-        }
+        @media (min-width: 768px) { .filter-card { padding: 20px; } }
 
         .filter-header {
             display: flex;
@@ -799,7 +961,6 @@
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border-light);
         }
-
         .filter-header h3 {
             font-size: 16px;
             font-weight: 700;
@@ -808,10 +969,7 @@
             align-items: center;
             gap: 8px;
         }
-
-        [data-theme="dark"] .filter-header h3 {
-            color: var(--xmas-gold);
-        }
+        [data-theme="dark"] .filter-header h3 { color: var(--xmas-gold); }
 
         .clear-filter {
             font-size: 12px;
@@ -820,15 +978,9 @@
             text-decoration: underline;
             transition: color 0.2s;
         }
+        .clear-filter:hover { color: var(--xmas-red); }
 
-        .clear-filter:hover {
-            color: var(--xmas-red);
-        }
-
-        .filter-group {
-            margin-bottom: 16px;
-        }
-
+        .filter-group { margin-bottom: 16px; }
         .filter-group-title {
             font-size: 12.5px;
             font-weight: 700;
@@ -846,11 +998,7 @@
             cursor: pointer;
             transition: color 0.2s;
         }
-
-        .checkbox-label:hover {
-            color: var(--text-main);
-        }
-
+        .checkbox-label:hover { color: var(--text-main); }
         .checkbox-label input {
             accent-color: var(--xmas-red);
             width: 16px;
@@ -858,12 +1006,7 @@
             cursor: pointer;
         }
 
-        .price-slider-box {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
+        .price-slider-box { display: flex; flex-direction: column; gap: 8px; }
         .price-inputs {
             display: flex;
             justify-content: space-between;
@@ -875,19 +1018,13 @@
             padding: 8px 12px;
             border-radius: 8px;
         }
-
         .range-slider {
             width: 100%;
             accent-color: var(--xmas-red);
             cursor: pointer;
         }
 
-        .size-tags {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
+        .size-tags { display: flex; flex-direction: column; gap: 6px; }
         .size-tag-btn {
             background: var(--tag-bg);
             border: 1px solid var(--border-color);
@@ -903,12 +1040,7 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        .size-tag-btn:hover {
-            border-color: var(--xmas-red);
-            transform: translateX(3px);
-        }
-
+        .size-tag-btn:hover { border-color: var(--xmas-red); transform: translateX(3px); }
         .size-tag-btn.active {
             background: var(--xmas-green);
             color: #FFFFFF;
@@ -916,11 +1048,7 @@
         }
 
         /* Column 2: Product List */
-        .product-list-section {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+        .product-list-section { display: flex; flex-direction: column; gap: 14px; }
 
         .list-toolbar {
             display: flex;
@@ -934,16 +1062,8 @@
             gap: 10px;
             box-shadow: var(--card-shadow);
         }
-
-        .result-count {
-            font-size: 12.5px;
-            font-weight: 500;
-        }
-
-        .result-count span {
-            font-weight: 700;
-            color: var(--xmas-red);
-        }
+        .result-count { font-size: 12.5px; font-weight: 500; }
+        .result-count span { font-weight: 700; color: var(--xmas-red); }
 
         .sort-select {
             background: var(--tag-bg);
@@ -962,11 +1082,8 @@
             grid-template-columns: 1fr;
             gap: 14px;
         }
-
         @media (min-width: 640px) {
-            .products-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         .product-card {
@@ -982,21 +1099,16 @@
             box-shadow: var(--card-shadow);
             will-change: transform;
         }
-
         .product-card:hover {
             transform: translate3d(0, -6px, 0);
             box-shadow: var(--card-shadow-hover);
             border-color: var(--xmas-red);
         }
-
         .product-card.selected {
             border-color: var(--xmas-red);
             box-shadow: 0 0 0 2px var(--xmas-red), var(--card-shadow-hover);
         }
-
-        .product-card.out-of-stock {
-            opacity: 0.84;
-        }
+        .product-card.out-of-stock { opacity: 0.84; }
 
         .product-image-wrap {
             position: relative;
@@ -1008,11 +1120,7 @@
             align-items: center;
             justify-content: center;
         }
-
-        @media (min-width: 768px) {
-            .product-image-wrap { height: 210px; }
-        }
-
+        @media (min-width: 768px) { .product-image-wrap { height: 210px; } }
         .product-image-wrap img {
             width: 100%;
             height: 100%;
@@ -1020,7 +1128,6 @@
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
-
         .product-card:hover .product-image-wrap img {
             transform: scale3d(1.07, 1.07, 1);
         }
@@ -1039,11 +1146,7 @@
             letter-spacing: 0.3px;
             z-index: 2;
         }
-
-        .card-status-badge.sold-out {
-            background: #B71C1C;
-        }
-
+        .card-status-badge.sold-out { background: #B71C1C; }
         .card-status-badge.hot-flame {
             background: linear-gradient(135deg, #C62828, #1B5E20);
             color: #FFFDF9;
@@ -1059,10 +1162,7 @@
             flex-grow: 1;
             justify-content: space-between;
         }
-
-        @media (min-width: 768px) {
-            .product-info { padding: 18px; }
-        }
+        @media (min-width: 768px) { .product-info { padding: 18px; } }
 
         .product-tag-small {
             font-size: 10.5px;
@@ -1071,31 +1171,25 @@
             letter-spacing: 0.5px;
             margin-bottom: 4px;
         }
-
         .product-name {
             font-size: 17px;
             font-weight: 700;
             margin-bottom: 4px;
             color: var(--text-main);
         }
-
         .product-desc-short {
             font-size: 12.5px;
             color: var(--text-muted);
             margin-bottom: 10px;
             line-height: 1.45;
         }
-
         .product-sales-count {
             font-size: 11.5px;
             font-weight: 700;
             color: var(--xmas-red);
             margin-bottom: 6px;
         }
-
-        [data-theme="dark"] .product-sales-count {
-            color: var(--xmas-gold);
-        }
+        [data-theme="dark"] .product-sales-count { color: var(--xmas-gold); }
 
         .product-price {
             font-size: 15px;
@@ -1103,7 +1197,6 @@
             color: var(--text-main);
             margin-bottom: 10px;
         }
-
         .product-card-footer {
             display: flex;
             justify-content: space-between;
@@ -1113,21 +1206,14 @@
             font-size: 11.5px;
             color: var(--text-muted);
         }
-
         .card-action-link {
             color: var(--xmas-green);
             font-weight: 700;
             transition: transform 0.25s ease;
             display: inline-block;
         }
-
-        [data-theme="dark"] .card-action-link {
-            color: #81C784;
-        }
-
-        .product-card:hover .card-action-link {
-            transform: translateX(4px);
-        }
+        [data-theme="dark"] .card-action-link { color: #81C784; }
+        .product-card:hover .card-action-link { transform: translateX(4px); }
 
         .list-footer-info {
             font-size: 11.5px;
@@ -1146,16 +1232,9 @@
             box-shadow: var(--card-shadow);
             transition: var(--transition);
         }
-
-        @media (min-width: 768px) {
-            .sidebar-panel { padding: 20px; }
-        }
-
+        @media (min-width: 768px) { .sidebar-panel { padding: 20px; } }
         @media (min-width: 1024px) {
-            .sidebar-panel {
-                position: sticky;
-                top: 90px;
-            }
+            .sidebar-panel { position: sticky; top: 96px; }
         }
 
         .panel-heading {
@@ -1169,10 +1248,7 @@
             align-items: center;
             color: var(--xmas-red);
         }
-
-        [data-theme="dark"] .panel-heading {
-            color: var(--xmas-gold);
-        }
+        [data-theme="dark"] .panel-heading { color: var(--xmas-gold); }
 
         .selected-preview-card {
             display: flex;
@@ -1184,31 +1260,17 @@
             border-radius: 10px;
             transition: var(--transition);
         }
-
         .selected-thumb {
-            width: 50px;
-            height: 50px;
+            width: 54px;
+            height: 54px;
             border-radius: 8px;
             object-fit: cover;
             flex-shrink: 0;
             transition: transform 0.35s ease;
         }
-
-        .selected-preview-card:hover .selected-thumb {
-            transform: scale(1.06);
-        }
-
-        .selected-title {
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-
-        .selected-subtitle {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
+        .selected-preview-card:hover .selected-thumb { transform: scale(1.06); }
+        .selected-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; line-height: 1.3; }
+        .selected-subtitle { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
 
         .option-section-title {
             font-size: 11.5px;
@@ -1220,7 +1282,6 @@
             display: flex;
             justify-content: space-between;
         }
-
         .option-section-title span {
             color: var(--text-main);
             font-weight: 700;
@@ -1233,7 +1294,6 @@
             gap: 6px;
             margin-bottom: 12px;
         }
-
         .weight-btn {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -1246,19 +1306,13 @@
             text-align: center;
             transition: var(--transition);
         }
-
-        .weight-btn:hover {
-            border-color: var(--xmas-red);
-            transform: translateY(-2px);
-        }
-
+        .weight-btn:hover { border-color: var(--xmas-red); transform: translateY(-2px); }
         .weight-btn.active {
             background: var(--accent-soft);
             border-color: var(--xmas-red);
             color: var(--xmas-red);
             box-shadow: 0 2px 8px rgba(198, 40, 40, 0.2);
         }
-
         [data-theme="dark"] .weight-btn.active {
             color: var(--xmas-gold);
             border-color: var(--xmas-gold);
@@ -1279,22 +1333,14 @@
             align-items: center;
             margin-bottom: 14px;
         }
-
-        .price-display-box .label {
-            font-size: 12.5px;
-            color: var(--text-muted);
-        }
-
+        .price-display-box .label { font-size: 12.5px; color: var(--text-muted); }
         .price-display-box .amount {
             font-size: 20px;
             font-weight: 700;
             color: var(--xmas-red);
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-
-        [data-theme="dark"] .price-display-box .amount {
-            color: var(--xmas-gold);
-        }
+        [data-theme="dark"] .price-display-box .amount { color: var(--xmas-gold); }
 
         .stock-badge-inline {
             display: inline-flex;
@@ -1304,15 +1350,8 @@
             font-weight: 600;
             color: var(--xmas-green);
         }
-
-        [data-theme="dark"] .stock-badge-inline {
-            color: #66BB6A;
-        }
-
-        .stock-badge-inline.out {
-            color: #E53935;
-        }
-
+        [data-theme="dark"] .stock-badge-inline { color: #66BB6A; }
+        .stock-badge-inline.out { color: #E53935; }
         .stock-badge-inline::before {
             content: '';
             width: 7px;
@@ -1321,11 +1360,7 @@
             border-radius: 50%;
             box-shadow: 0 0 8px #43A047;
         }
-
-        .stock-badge-inline.out::before {
-            background: #E53935;
-            box-shadow: none;
-        }
+        .stock-badge-inline.out::before { background: #E53935; box-shadow: none; }
 
         .add-to-cart-btn {
             width: 100%;
@@ -1347,7 +1382,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .add-to-cart-btn::after {
             content: '';
             position: absolute;
@@ -1358,16 +1392,11 @@
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
             animation: shimmerSweep 3.2s infinite;
         }
-
         .add-to-cart-btn:hover {
             background: linear-gradient(135deg, var(--xmas-green), #1B5E20);
             transform: translateY(-2px);
         }
-
-        .add-to-cart-btn:active {
-            transform: translateY(0) scale(0.98);
-        }
-
+        .add-to-cart-btn:active { transform: translateY(0) scale(0.98); }
         .add-to-cart-btn:disabled {
             background: var(--border-color);
             color: var(--text-muted);
@@ -1376,10 +1405,7 @@
             animation: none;
             box-shadow: none;
         }
-
-        .add-to-cart-btn:disabled::after {
-            display: none;
-        }
+        .add-to-cart-btn:disabled::after { display: none; }
 
         .panel-footer-note {
             font-size: 11px;
@@ -1394,26 +1420,15 @@
             border-top: 1px solid var(--border-color);
             padding-top: 28px;
         }
-
-        .section-heading-group {
-            margin-bottom: 18px;
-        }
-
+        .section-heading-group { margin-bottom: 18px; }
         .section-heading-group h2 {
             font-size: 25px;
             font-weight: 700;
             color: var(--xmas-red);
             margin-bottom: 4px;
         }
-
-        [data-theme="dark"] .section-heading-group h2 {
-            color: var(--xmas-gold);
-        }
-
-        .section-heading-group p {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
+        [data-theme="dark"] .section-heading-group h2 { color: var(--xmas-gold); }
+        .section-heading-group p { font-size: 13px; color: var(--text-muted); }
 
         .stem-content-grid {
             display: grid;
@@ -1421,12 +1436,8 @@
             gap: 14px;
             margin-bottom: 22px;
         }
-
         @media (min-width: 900px) {
-            .stem-content-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 18px;
-            }
+            .stem-content-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
         }
 
         .stem-card {
@@ -1441,13 +1452,11 @@
             flex-direction: column;
             gap: 8px;
         }
-
         .stem-card:hover {
             transform: translateY(-4px);
             box-shadow: var(--card-shadow-hover);
             border-top-color: var(--xmas-red);
         }
-
         .stem-card-badge {
             font-size: 11px;
             font-weight: 700;
@@ -1457,25 +1466,12 @@
             border-radius: 99px;
             width: fit-content;
         }
-
         [data-theme="dark"] .stem-card-badge {
             color: #81C784;
             background: rgba(67, 160, 71, 0.18);
         }
-
-        .stem-card h3 {
-            font-size: 19px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        .stem-card p {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
+        .stem-card h3 { font-size: 19px; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+        .stem-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
         .stem-list-mini {
             list-style: none;
             font-size: 12px;
@@ -1485,7 +1481,6 @@
             gap: 5px;
             margin-top: 2px;
         }
-
         .stem-list-mini li::before {
             content: "✦ ";
             color: var(--xmas-gold);
@@ -1503,7 +1498,6 @@
             grid-template-columns: 1fr;
             gap: 18px;
         }
-
         @media (min-width: 900px) {
             .livestream-banner-box {
                 grid-template-columns: 1.1fr 1fr;
@@ -1512,7 +1506,6 @@
                 align-items: start;
             }
         }
-
         .livestream-meta-tag {
             display: inline-flex;
             align-items: center;
@@ -1525,37 +1518,26 @@
             border-radius: 99px;
             margin-bottom: 8px;
         }
-
         .timeline-pills {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
             margin-top: 12px;
         }
-
         .timeline-pill-item {
             background: var(--tag-bg);
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 10px 12px;
         }
-
         .timeline-pill-time {
             font-size: 11.5px;
             font-weight: 800;
             color: var(--xmas-red);
             margin-bottom: 2px;
         }
-
-        [data-theme="dark"] .timeline-pill-time {
-            color: var(--xmas-gold);
-        }
-
-        .timeline-pill-desc {
-            font-size: 11.5px;
-            color: var(--text-main);
-            line-height: 1.4;
-        }
+        [data-theme="dark"] .timeline-pill-time { color: var(--xmas-gold); }
+        .timeline-pill-desc { font-size: 11.5px; color: var(--text-main); line-height: 1.4; }
 
         .prep-checklist-box {
             background: var(--tag-bg);
@@ -1563,7 +1545,6 @@
             border-radius: 12px;
             padding: 14px 16px;
         }
-
         .prep-checklist-box h4 {
             font-size: 17px;
             font-weight: 700;
@@ -1586,11 +1567,7 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-
-        .smart-cart-overlay.open {
-            display: flex;
-            opacity: 1;
-        }
+        .smart-cart-overlay.open { display: flex; opacity: 1; }
 
         .smart-cart-window {
             background: var(--surface-color);
@@ -1614,13 +1591,7 @@
             justify-content: space-between;
             align-items: center;
         }
-
-        .smart-cart-title-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .smart-cart-title-group { display: flex; align-items: center; gap: 10px; }
         .smart-cart-icon-pill {
             width: 36px;
             height: 36px;
@@ -1631,7 +1602,6 @@
             align-items: center;
             justify-content: center;
         }
-
         .smart-cart-close {
             width: 32px;
             height: 32px;
@@ -1646,14 +1616,12 @@
             color: var(--text-muted);
             transition: var(--transition);
         }
-
         .smart-cart-close:hover {
             background: var(--xmas-red);
             color: #FFFFFF;
             border-color: var(--xmas-red);
         }
 
-        /* Smart Progress Banner inside Floating Cart */
         .smart-perk-bar {
             background: rgba(27, 94, 32, 0.12);
             border-bottom: 1px solid rgba(27, 94, 32, 0.24);
@@ -1661,11 +1629,7 @@
             font-size: 11.5px;
             color: var(--xmas-green);
         }
-
-        [data-theme="dark"] .smart-perk-bar {
-            color: #81C784;
-        }
-
+        [data-theme="dark"] .smart-perk-bar { color: #81C784; }
         .smart-perk-track {
             width: 100%;
             height: 6px;
@@ -1674,7 +1638,6 @@
             margin-top: 6px;
             overflow: hidden;
         }
-
         .smart-perk-fill {
             height: 100%;
             background: linear-gradient(90deg, #C62828, #2E7D32);
@@ -1690,7 +1653,6 @@
             flex-direction: column;
             gap: 10px;
         }
-
         .smart-cart-item {
             display: flex;
             align-items: center;
@@ -1701,12 +1663,7 @@
             padding: 10px;
             transition: var(--transition);
         }
-
-        .smart-cart-item:hover {
-            border-color: var(--xmas-red);
-            background: var(--surface-elevated);
-        }
-
+        .smart-cart-item:hover { border-color: var(--xmas-red); background: var(--surface-elevated); }
         .smart-cart-thumb {
             width: 52px;
             height: 52px;
@@ -1714,12 +1671,7 @@
             object-fit: cover;
             flex-shrink: 0;
         }
-
-        .smart-cart-info {
-            flex-grow: 1;
-            min-width: 0;
-        }
-
+        .smart-cart-info { flex-grow: 1; min-width: 0; }
         .smart-cart-name {
             font-size: 13.5px;
             font-weight: 700;
@@ -1728,22 +1680,9 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        .smart-cart-pack {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin: 2px 0 3px 0;
-        }
-
-        .smart-cart-unit-price {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--xmas-red);
-        }
-
-        [data-theme="dark"] .smart-cart-unit-price {
-            color: var(--xmas-gold);
-        }
+        .smart-cart-pack { font-size: 11px; color: var(--text-muted); margin: 2px 0 3px 0; }
+        .smart-cart-unit-price { font-size: 12.5px; font-weight: 700; color: var(--xmas-red); }
+        [data-theme="dark"] .smart-cart-unit-price { color: var(--xmas-gold); }
 
         .smart-qty-pill {
             display: inline-flex;
@@ -1754,7 +1693,6 @@
             padding: 2px;
             gap: 4px;
         }
-
         .smart-qty-pill button {
             width: 24px;
             height: 24px;
@@ -1767,18 +1705,8 @@
             color: var(--text-main);
             transition: background 0.2s;
         }
-
-        .smart-qty-pill button:hover {
-            background: var(--xmas-red);
-            color: #FFFFFF;
-        }
-
-        .smart-qty-pill span {
-            font-size: 12px;
-            font-weight: 700;
-            min-width: 16px;
-            text-align: center;
-        }
+        .smart-qty-pill button:hover { background: var(--xmas-red); color: #FFFFFF; }
+        .smart-qty-pill span { font-size: 12px; font-weight: 700; min-width: 16px; text-align: center; }
 
         .smart-del-btn {
             background: none;
@@ -1789,13 +1717,8 @@
             border-radius: 8px;
             transition: color 0.2s, background 0.2s;
         }
+        .smart-del-btn:hover { color: #E53935; background: rgba(229, 57, 53, 0.12); }
 
-        .smart-del-btn:hover {
-            color: #E53935;
-            background: rgba(229, 57, 53, 0.12);
-        }
-
-        /* Khối nhập mã giảm giá trong giỏ hàng */
         .promo-box-in-cart {
             background: var(--surface-elevated);
             border: 1px dashed var(--xmas-gold);
@@ -1803,20 +1726,7 @@
             padding: 10px 12px;
             margin-top: 2px;
         }
-
-        .promo-box-title {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .promo-input-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
+        .promo-input-row { display: flex; gap: 8px; align-items: center; }
         .promo-code-input {
             flex-grow: 1;
             background: var(--bg-color);
@@ -1828,47 +1738,34 @@
             color: var(--text-main);
             text-transform: uppercase;
             outline: none;
-            transition: border-color 0.2s;
         }
-
-        .promo-code-input:focus {
-            border-color: var(--xmas-red);
-        }
-
+        .promo-code-input:focus { border-color: var(--xmas-red); }
         .promo-apply-btn {
             background: var(--xmas-green);
             color: #FFFFFF;
             border: none;
             border-radius: 8px;
-            padding: 8px 14px;
+            padding: 8px 12px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             transition: var(--transition);
         }
-
-        .promo-apply-btn:hover {
-            background: var(--xmas-red);
-        }
-
+        .promo-apply-btn:hover { background: var(--xmas-red); }
         .promo-status-msg {
             font-size: 11px;
             margin-top: 6px;
             font-weight: 600;
             line-height: 1.35;
         }
-
-        .promo-status-msg.success {
-            color: var(--xmas-green);
-        }
-
-        [data-theme="dark"] .promo-status-msg.success {
-            color: #81C784;
-        }
-
-        .promo-status-msg.error {
-            color: #E53935;
+        .promo-status-msg.success { color: var(--xmas-green); }
+        [data-theme="dark"] .promo-status-msg.success { color: #81C784; }
+        .promo-status-msg.error { color: #E53935; }
+        .promo-hint-row {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
         }
 
         .smart-cart-footer {
@@ -1876,14 +1773,12 @@
             background: var(--tag-bg);
             border-top: 1px solid var(--border-color);
         }
-
         .smart-summary-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
         }
-
         .smart-checkout-cta {
             width: 100%;
             background: linear-gradient(135deg, var(--xmas-red), var(--xmas-green));
@@ -1900,11 +1795,7 @@
             transition: var(--transition);
             box-shadow: var(--card-shadow);
         }
-
-        .smart-checkout-cta:hover {
-            filter: brightness(1.08);
-            transform: translateY(-2px);
-        }
+        .smart-checkout-cta:hover { filter: brightness(1.08); transform: translateY(-2px); }
 
         /* Checkout View Styles */
         .checkout-container {
@@ -1912,10 +1803,7 @@
             margin: 16px auto 36px auto;
             padding: 0 14px;
         }
-
-        @media (min-width: 768px) {
-            .checkout-container { padding: 0 24px; margin: 20px auto 40px auto; }
-        }
+        @media (min-width: 768px) { .checkout-container { padding: 0 24px; margin: 20px auto 40px auto; } }
 
         .checkout-header-steps {
             display: flex;
@@ -1925,20 +1813,8 @@
             font-size: 11.5px;
             overflow-x: auto;
         }
-
-        .step-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        .step-item.active {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
+        .step-item { display: flex; align-items: center; gap: 6px; color: var(--text-muted); white-space: nowrap; }
+        .step-item.active { color: var(--text-main); font-weight: 600; }
         .step-num {
             width: 20px;
             height: 20px;
@@ -1951,28 +1827,11 @@
             font-size: 10px;
             font-weight: 700;
         }
+        .step-item.active .step-num { background: var(--xmas-red); color: #FFFFFF; }
+        .step-item.completed .step-num { background: var(--xmas-green); color: #FFFFFF; }
 
-        .step-item.active .step-num {
-            background: var(--xmas-red);
-            color: #FFFFFF;
-        }
-
-        .step-item.completed .step-num {
-            background: var(--xmas-green);
-            color: #FFFFFF;
-        }
-
-        .checkout-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 18px;
-        }
-
-        @media (min-width: 900px) {
-            .checkout-grid {
-                grid-template-columns: 1fr 380px;
-            }
-        }
+        .checkout-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        @media (min-width: 900px) { .checkout-grid { grid-template-columns: 1fr 380px; } }
 
         .checkout-box {
             background: var(--surface-color);
@@ -1982,7 +1841,6 @@
             margin-bottom: 14px;
             box-shadow: var(--card-shadow);
         }
-
         .checkout-box-title {
             font-size: 14.5px;
             font-weight: 700;
@@ -1991,7 +1849,6 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .edit-address-link {
             font-size: 11.5px;
             color: var(--xmas-red);
@@ -2002,7 +1859,6 @@
             border: none;
             font-family: inherit;
         }
-
         .checkout-product-row {
             display: flex;
             justify-content: space-between;
@@ -2010,7 +1866,6 @@
             padding: 9px 0;
             border-bottom: 1px solid var(--border-light);
         }
-
         .shipping-info-card {
             background: var(--tag-bg);
             padding: 12px 14px;
@@ -2018,7 +1873,6 @@
             margin-bottom: 10px;
             border: 1px solid var(--border-color);
         }
-
         .payment-method-option {
             display: flex;
             align-items: center;
@@ -2030,17 +1884,9 @@
             cursor: pointer;
             transition: var(--transition);
         }
+        .payment-method-option:hover { border-color: var(--xmas-red); }
+        .payment-method-option.selected { border-color: var(--xmas-red); background: var(--tag-bg); }
 
-        .payment-method-option:hover {
-            border-color: var(--xmas-red);
-        }
-
-        .payment-method-option.selected {
-            border-color: var(--xmas-red);
-            background: var(--tag-bg);
-        }
-
-        /* QR Code Box Animation & Styling */
         .qr-payment-panel {
             display: none;
             margin-top: 12px;
@@ -2051,11 +1897,7 @@
             text-align: center;
             animation: scaleIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-
-        .qr-payment-panel.visible {
-            display: block;
-        }
-
+        .qr-payment-panel.visible { display: block; }
         .qr-payment-panel img {
             width: 200px;
             max-width: 100%;
@@ -2074,16 +1916,8 @@
             margin-bottom: 9px;
             color: var(--text-muted);
         }
-
-        .summary-line.discount {
-            color: var(--xmas-green);
-            font-weight: 700;
-        }
-
-        [data-theme="dark"] .summary-line.discount {
-            color: #81C784;
-        }
-
+        .summary-line.discount { color: var(--xmas-green); font-weight: 700; }
+        [data-theme="dark"] .summary-line.discount { color: #81C784; }
         .summary-line.total {
             font-size: 15.5px;
             font-weight: 700;
@@ -2111,11 +1945,7 @@
             box-shadow: 0 4px 16px rgba(198, 40, 40, 0.3);
             margin-top: 10px;
         }
-
-        .pay-action-btn:hover {
-            filter: brightness(1.08);
-            transform: translateY(-2px);
-        }
+        .pay-action-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
 
         .back-to-shop-link {
             display: block;
@@ -2126,7 +1956,6 @@
             text-decoration: none;
         }
 
-        /* Processing Overlay */
         .processing-overlay {
             position: fixed;
             top: 0;
@@ -2144,12 +1973,7 @@
             text-align: center;
             padding: 20px;
         }
-
-        .processing-overlay.active {
-            display: flex;
-            animation: fadeInUp 0.25s ease both;
-        }
-
+        .processing-overlay.active { display: flex; animation: fadeInUp 0.25s ease both; }
         .spinner-ring {
             width: 46px;
             height: 46px;
@@ -2159,13 +1983,11 @@
             animation: spin 0.9s linear infinite;
         }
 
-        /* Success Screen */
         .success-screen {
             text-align: center;
             padding: 32px 18px;
             animation: scaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-
         .success-icon {
             width: 60px;
             height: 60px;
@@ -2178,38 +2000,45 @@
             font-size: 26px;
             margin: 0 auto 14px auto;
         }
-
+        .order-summary-preview {
+            background: var(--tag-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            max-width: 520px;
+            margin: 14px auto;
+            text-align: left;
+            font-size: 12.5px;
+            white-space: pre-line;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
         .qr-zalo-alert-box {
             background: rgba(0, 104, 255, 0.1);
             border: 1.5px solid #0068FF;
             border-radius: 12px;
             padding: 16px;
-            max-width: 500px;
+            max-width: 520px;
             margin: 14px auto 18px auto;
             text-align: center;
         }
-
         .zalo-send-bill-btn {
             background: #0068FF;
             color: white;
             border: none;
-            padding: 11px 20px;
+            padding: 11px 18px;
             border-radius: 8px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            margin-top: 10px;
+            margin: 8px 4px 0 4px;
             box-shadow: 0 4px 14px rgba(0, 104, 255, 0.28);
             transition: var(--transition);
         }
-
-        .zalo-send-bill-btn:hover {
-            background: #0054CC;
-            transform: translateY(-2px);
-        }
+        .zalo-send-bill-btn:hover { background: #0054CC; transform: translateY(-2px); }
 
         /* Reviews Section */
         .reviews-section {
@@ -2217,7 +2046,6 @@
             border-top: 1px solid var(--border-color);
             padding-top: 26px;
         }
-
         .reviews-summary-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -2230,7 +2058,6 @@
             margin-bottom: 20px;
             box-shadow: var(--card-shadow);
         }
-
         @media (min-width: 900px) {
             .reviews-summary-card {
                 grid-template-columns: 220px 1fr 240px;
@@ -2238,13 +2065,11 @@
                 gap: 30px;
             }
         }
-
         .rating-overview {
             text-align: center;
             border-bottom: 1px solid var(--border-light);
             padding-bottom: 14px;
         }
-
         @media (min-width: 900px) {
             .rating-overview {
                 border-bottom: none;
@@ -2252,7 +2077,6 @@
                 padding-bottom: 0;
             }
         }
-
         .rating-score-big {
             font-size: 40px;
             font-weight: 700;
@@ -2261,28 +2085,11 @@
             line-height: 1;
             margin-bottom: 4px;
         }
+        [data-theme="dark"] .rating-score-big { color: var(--xmas-gold); }
+        .stars-container { color: var(--xmas-gold); font-size: 14px; margin-bottom: 4px; }
+        .rating-count-text { font-size: 11.5px; color: var(--text-muted); }
 
-        [data-theme="dark"] .rating-score-big {
-            color: var(--xmas-gold);
-        }
-
-        .stars-container {
-            color: var(--xmas-gold);
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-
-        .rating-count-text {
-            font-size: 11.5px;
-            color: var(--text-muted);
-        }
-
-        .rating-bars {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
+        .rating-bars { display: flex; flex-direction: column; gap: 6px; }
         .rating-bar-row {
             display: flex;
             align-items: center;
@@ -2290,7 +2097,6 @@
             font-size: 11.5px;
             color: var(--text-muted);
         }
-
         .bar-bg {
             flex-grow: 1;
             height: 7px;
@@ -2298,7 +2104,6 @@
             border-radius: 4px;
             overflow: hidden;
         }
-
         .bar-fill {
             height: 100%;
             background: linear-gradient(90deg, var(--xmas-red), var(--xmas-gold));
@@ -2315,7 +2120,6 @@
             border-top: 1px solid var(--border-light);
             padding-top: 14px;
         }
-
         @media (min-width: 900px) {
             .review-write-cta {
                 border-top: none;
@@ -2324,7 +2128,6 @@
                 padding-left: 20px;
             }
         }
-
         .btn-outline-custom {
             background: var(--surface-color);
             border: 1.5px solid var(--xmas-red);
@@ -2338,12 +2141,10 @@
             width: 100%;
             text-align: center;
         }
-
         [data-theme="dark"] .btn-outline-custom {
             border-color: var(--xmas-gold);
             color: var(--xmas-gold);
         }
-
         .btn-outline-custom:hover {
             background: var(--xmas-red);
             color: #FFFFFF;
@@ -2357,7 +2158,6 @@
             overflow-x: auto;
             padding-bottom: 4px;
         }
-
         .review-filter-pill {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -2370,28 +2170,15 @@
             font-weight: 500;
             white-space: nowrap;
         }
-
-        .review-filter-pill:hover {
-            border-color: var(--xmas-red);
-        }
-
+        .review-filter-pill:hover { border-color: var(--xmas-red); }
         .review-filter-pill.active {
             background: var(--xmas-green);
             color: #FFFFFF;
             border-color: var(--xmas-green);
         }
 
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        @media (min-width: 900px) {
-            .reviews-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+        .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        @media (min-width: 900px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
 
         .review-card {
             background: var(--surface-color);
@@ -2404,24 +2191,9 @@
             transition: var(--transition);
             box-shadow: var(--card-shadow);
         }
-
-        .review-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--card-shadow-hover);
-        }
-
-        .reviewer-info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .reviewer-name {
-            font-weight: 600;
-            font-size: 13.5px;
-            margin-bottom: 2px;
-        }
-
+        .review-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow-hover); }
+        .reviewer-info-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        .reviewer-name { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
         .review-product-tag {
             font-size: 10.5px;
             color: var(--text-muted);
@@ -2431,18 +2203,8 @@
             display: inline-block;
             margin-top: 2px;
         }
-
-        .review-date {
-            font-size: 10.5px;
-            color: var(--text-muted);
-        }
-
-        .review-comment {
-            font-size: 12.5px;
-            color: var(--text-main);
-            line-height: 1.45;
-        }
-
+        .review-date { font-size: 10.5px; color: var(--text-muted); }
+        .review-comment { font-size: 12.5px; color: var(--text-main); line-height: 1.45; }
         .verified-badge {
             font-size: 9.5px;
             color: var(--xmas-green);
@@ -2454,11 +2216,7 @@
             align-items: center;
             gap: 3px;
         }
-
-        [data-theme="dark"] .verified-badge {
-            color: #81C784;
-        }
-
+        [data-theme="dark"] .verified-badge { color: #81C784; }
         .shop-reply-box {
             background: var(--tag-bg);
             padding: 9px 11px;
@@ -2468,13 +2226,7 @@
             margin-top: 4px;
             border-left: 2px solid var(--xmas-green);
         }
-
-        .shop-reply-title {
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 2px;
-            font-size: 10.5px;
-        }
+        .shop-reply-title { font-weight: 600; color: var(--text-main); margin-bottom: 2px; font-size: 10.5px; }
 
         /* Modal Overlay */
         .modal-overlay {
@@ -2491,23 +2243,21 @@
             justify-content: center;
             padding: 14px;
         }
-
-        .modal-overlay.open {
-            display: flex;
-        }
+        .modal-overlay.open { display: flex; }
 
         .modal-content {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
+            max-height: 86vh;
+            overflow-y: auto;
             padding: 22px;
             box-shadow: 0 18px 46px rgba(0, 0, 0, 0.25);
             position: relative;
             animation: scaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
-
         .modal-close-btn {
             position: absolute;
             top: 14px;
@@ -2519,17 +2269,8 @@
             color: var(--text-muted);
         }
 
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 11.5px;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; }
         .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 9px 11px;
@@ -2542,15 +2283,26 @@
             outline: none;
             transition: border-color 0.2s;
         }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--xmas-red); }
+        .form-group textarea { height: 85px; resize: vertical; }
 
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            border-color: var(--xmas-red);
+        /* Order History Item */
+        .order-history-card {
+            background: var(--tag-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
         }
-
-        .form-group textarea {
-            height: 85px;
-            resize: vertical;
+        .order-history-head {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--xmas-red);
         }
+        [data-theme="dark"] .order-history-head { color: var(--xmas-gold); }
 
         /* About Workshop Section */
         .about-workshop-section {
@@ -2566,7 +2318,6 @@
             align-items: center;
             box-shadow: var(--card-shadow);
         }
-
         @media (min-width: 900px) {
             .about-workshop-section {
                 grid-template-columns: 1fr 1fr;
@@ -2574,37 +2325,12 @@
                 gap: 36px;
             }
         }
-
-        .about-workshop-content h2 {
-            font-size: 26px;
-            margin-bottom: 10px;
-            color: var(--xmas-red);
-        }
-
-        [data-theme="dark"] .about-workshop-content h2 {
-            color: var(--xmas-gold);
-        }
-
-        @media (min-width: 900px) {
-            .about-workshop-content h2 { font-size: 32px; }
-        }
-
-        .about-workshop-content p {
-            color: var(--text-muted);
-            font-size: 13.5px;
-            margin-bottom: 10px;
-        }
-
-        .about-workshop-img {
-            width: 100%;
-            height: 220px;
-            border-radius: 12px;
-            object-fit: cover;
-        }
-
-        @media (min-width: 900px) {
-            .about-workshop-img { height: 280px; }
-        }
+        .about-workshop-content h2 { font-size: 26px; margin-bottom: 10px; color: var(--xmas-red); }
+        [data-theme="dark"] .about-workshop-content h2 { color: var(--xmas-gold); }
+        @media (min-width: 900px) { .about-workshop-content h2 { font-size: 32px; } }
+        .about-workshop-content p { color: var(--text-muted); font-size: 13.5px; margin-bottom: 10px; }
+        .about-workshop-img { width: 100%; height: 220px; border-radius: 12px; object-fit: cover; }
+        @media (min-width: 900px) { .about-workshop-img { height: 280px; } }
 
         /* Footer & Contact Button */
         footer {
@@ -2621,7 +2347,6 @@
             gap: 12px;
             transition: background-color 0.4s ease, border-color 0.4s ease;
         }
-
         .contact-footer-btn {
             background: linear-gradient(135deg, var(--xmas-red), var(--xmas-green));
             color: #FFFFFF;
@@ -2637,13 +2362,11 @@
             box-shadow: var(--card-shadow);
             transition: var(--transition);
         }
-
         .contact-footer-btn:hover {
             filter: brightness(1.08);
             transform: translateY(-2px) scale(1.03);
             box-shadow: 0 8px 24px rgba(198, 40, 40, 0.4);
         }
-
         .zalo-note-card {
             background: rgba(0, 104, 255, 0.1);
             border: 1.5px solid #0068FF;
@@ -2652,7 +2375,6 @@
             text-align: center;
             margin: 10px 0 16px 0;
         }
-
         .zalo-number-highlight {
             font-size: 20px;
             font-weight: 800;
@@ -2668,7 +2390,22 @@
     <!-- Lớp hiệu ứng tuyết rơi Giáng sinh -->
     <div class="snowfall-layer" id="snowfallLayer" aria-hidden="true"></div>
 
-    <!-- Toast thông báo mượt mà -->
+    <!-- Popup thông báo khách vừa mua hàng (góc trái dưới) -->
+    <div class="purchase-popup" id="purchasePopup" role="status" aria-live="polite">
+        <button type="button" class="purchase-popup-close" id="closePurchasePopupBtn" aria-label="Đóng thông báo">&times;</button>
+        <img src="https://cdn.phototourl.com/anon/2026-12-23-2a5380d8-3da9-4090-996c-79e4db9f739e.png" alt="Sản phẩm vừa mua" class="purchase-popup-thumb" id="popupProductThumb">
+        <div class="purchase-popup-content">
+            <div class="purchase-popup-badge">
+                <span class="purchase-popup-dot"></span> Đơn hàng mới
+            </div>
+            <div class="purchase-popup-text" id="popupMessageText">
+                <strong>Nguyễn **** Anh</strong> đã mua (Xà Phòng Handmade Dầu Dừa Tự Nhiên)
+            </div>
+            <div class="purchase-popup-time" id="popupTimeText">Vừa xong</div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo mượt mà (góc phải dưới) -->
     <div class="toast-notification" id="toastNotification">
         <span>🎄</span>
         <span id="toastMessage">Đã thêm sản phẩm vào giỏ hàng!</span>
@@ -2678,16 +2415,25 @@
     <header>
         <div class="xmas-garland-bar"></div>
         <div class="header-container">
-            <!-- Hàng trên: Lời chào & Đồng hồ thời gian thực -->
+            <!-- Hàng trên: Lời chào, Đồng hồ & Đếm ngược Livestream 20:00 -->
             <div class="realtime-widget-row">
                 <div class="realtime-widget" id="realtimeWidget">
                     <span class="greeting-text" id="greetingMessage">Chào Buổi Sáng ⛅️</span>
                     <span class="clock-divider">·</span>
                     <span class="clock-datetime" id="realtimeClockDisplay">09:27:00 · Thứ Ba, 24/11/2026</span>
                 </div>
+                <div class="livestream-countdown-pill" id="livestreamCountdownPill" onclick="scrollToSection('stem-livestream')" title="Xem kịch bản Livestream">
+                    <span class="live-dot"></span>
+                    <span id="livestreamCountdownText">Livestream 20:00 · Còn 00:00:00</span>
+                </div>
+                <select class="season-select-pill" id="seasonSelect" title="Đổi giao diện theo mùa" aria-label="Chọn giao diện theo mùa">
+                    <option value="noel">🎄 Noel</option>
+                    <option value="botanical">🌿 Botanical</option>
+                    <option value="tet">🌼 Tết 2027</option>
+                </select>
             </div>
 
-            <!-- Hàng dưới: Logo Trường THPT Tân Kỳ 3, Menu, Nút Sáng/Tối & Giỏ hàng -->
+            <!-- Hàng dưới: Logo Trường THPT Tân Kỳ 3, Menu, Đơn hàng, Nút Sáng/Tối & Giỏ hàng -->
             <div class="header-main-row">
                 <a href="#" class="logo" onclick="switchView('shop'); return false;">
                     <img src="https://cdn.phototourl.com/anon/2026-11-24-ea1b10cb-aa9e-4710-bdd4-8775af05ed33.jpg" alt="Logo Trường THPT Tân Kỳ 3" class="logo-school-img">
@@ -2707,6 +2453,12 @@
                 </ul>
 
                 <div class="header-actions">
+                    <button class="icon-btn" id="openOrdersBtn" type="button" title="Đơn hàng đã đặt">
+                        <span>📦</span>
+                        <span class="orders-btn-label">Đơn hàng</span>
+                        <span class="cart-badge" id="ordersCountBadge" style="background: var(--xmas-green);">0</span>
+                    </button>
+
                     <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Chuyển chế độ Sáng / Tối">
                         <span id="themeIcon">🌙</span>
                     </button>
@@ -2744,7 +2496,7 @@
                 </div>
                 <div class="search-input-group">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    <input type="text" id="searchInput" placeholder="Tìm sản phẩm xà phòng (xơ mướp, mướp đắng, trà xanh...)...">
+                    <input type="text" id="searchInput" placeholder="Tìm sản phẩm xà phòng (dầu dừa, xơ mướp, mướp đắng, trà xanh...)...">
                     <button class="search-btn" id="searchExecBtn" type="button">Tìm &rarr;</button>
                 </div>
             </div>
@@ -2758,48 +2510,34 @@
                         <span class="clear-filter" id="resetFilterBtn">Xóa lọc</span>
                     </div>
 
-                    <div class="filter-group">
+                    <div class="filter-group" id="ingredientFilters">
                         <div class="filter-group-title">Thành phần chính</div>
                         <label class="checkbox-label">
-                            <input type="checkbox" checked> Dầu dừa & Dầu ô liu
+                            <input type="checkbox" class="ingredient-checkbox" value="dau-dua-oliu" checked> Dầu dừa & Dầu ô liu
                         </label>
                         <label class="checkbox-label">
-                            <input type="checkbox" checked> Xơ mướp & Mướp đắng tự nhiên
+                            <input type="checkbox" class="ingredient-checkbox" value="xo-muop-muop-dang" checked> Xơ mướp & Mướp đắng tự nhiên
                         </label>
                         <label class="checkbox-label">
-                            <input type="checkbox" checked> Bơ hạt mỡ & Sáp ong
+                            <input type="checkbox" class="ingredient-checkbox" value="bo-hat-mo-sap-ong" checked> Bơ hạt mỡ & Sáp ong
                         </label>
                     </div>
 
                     <div class="filter-group">
-                        <div class="filter-group-title">Khoảng giá</div>
+                        <div class="filter-group-title">Khoảng giá (1 bánh)</div>
                         <div class="price-slider-box">
                             <div class="price-inputs">
                                 <span id="minPriceLbl">30.000 đ</span>
-                                <span id="maxPriceLbl">150.000 đ</span>
+                                <span id="maxPriceLbl">40.000 đ</span>
                             </div>
-                            <input type="range" min="30000" max="150000" step="5000" value="150000" class="range-slider" id="priceRange">
+                            <input type="range" min="30000" max="40000" step="1000" value="40000" class="range-slider" id="priceRange">
                         </div>
                     </div>
 
                     <div class="filter-group" style="margin-bottom: 0;">
                         <div class="filter-group-title">Quy cách đóng gói</div>
                         <div class="size-tags" id="filterPackButtons">
-                            <button class="size-tag-btn active" type="button" data-pack="1 Bánh (90g)" data-price="30000">
-                                <span>1 Bánh (90g)</span> <strong>30k</strong>
-                            </button>
-                            <button class="size-tag-btn" type="button" data-pack="2 Bánh" data-price="55000">
-                                <span>2 Bánh</span> <strong>55k</strong>
-                            </button>
-                            <button class="size-tag-btn" type="button" data-pack="3 Bánh" data-price="80000">
-                                <span>3 Bánh</span> <strong>80k</strong>
-                            </button>
-                            <button class="size-tag-btn" type="button" data-pack="4 Bánh" data-price="105000">
-                                <span>4 Bánh</span> <strong>105k</strong>
-                            </button>
-                            <button class="size-tag-btn" type="button" data-pack="5 Bánh" data-price="125000">
-                                <span>5 Bánh</span> <strong>125k</strong>
-                            </button>
+                            <!-- Được render tự động đồng bộ theo sản phẩm đang chọn -->
                         </div>
                     </div>
                 </div>
@@ -2811,6 +2549,7 @@
                         <select class="sort-select" id="sortSelect">
                             <option value="popular">Phổ biến nhất</option>
                             <option value="price-asc">Giá: Thấp đến cao</option>
+                            <option value="price-desc">Giá: Cao đến thấp</option>
                         </select>
                     </div>
 
@@ -2829,10 +2568,10 @@
                     </div>
 
                     <div class="selected-preview-card">
-                        <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80" id="sbThumb" class="selected-thumb" alt="">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-23-2a5380d8-3da9-4090-996c-79e4db9f739e.png" id="sbThumb" class="selected-thumb" alt="">
                         <div>
-                            <div class="selected-title" id="sbTitle">Xà Phòng Handmade</div>
-                            <div class="selected-subtitle" id="sbSubtitle">Từ dầu dừa, dầu ô liu, sáp ong & bơ hạt mỡ</div>
+                            <div class="selected-title" id="sbTitle">Xà Phòng Handmade Dầu Dừa Tự Nhiên</div>
+                            <div class="selected-subtitle" id="sbSubtitle">Làm từ chất béo thực vật (dầu dừa, dầu ô liu, bơ hạt mỡ) & sáp ong tự nhiên</div>
                         </div>
                     </div>
 
@@ -2840,11 +2579,7 @@
                         Quy cách đóng gói <span id="selectedWeightLbl">1 Bánh (90g)</span>
                     </div>
                     <div class="weight-grid" id="weightButtonsContainer">
-                        <button class="weight-btn active" type="button" data-weight="1 Bánh (90g)" data-price="30000">1 Bánh (90g) - 30k</button>
-                        <button class="weight-btn" type="button" data-weight="2 Bánh" data-price="55000">2 Bánh - 55k</button>
-                        <button class="weight-btn" type="button" data-weight="3 Bánh" data-price="80000">3 Bánh - 80k</button>
-                        <button class="weight-btn" type="button" data-weight="4 Bánh" data-price="105000">4 Bánh - 105k</button>
-                        <button class="weight-btn" style="grid-column: span 2;" type="button" data-weight="5 Bánh" data-price="125000">5 Bánh (Tiết kiệm nhất) - 125k</button>
+                        <!-- Được render tự động đồng bộ theo sản phẩm đang chọn -->
                     </div>
 
                     <div class="stock-status-note" id="sbStockNote">
@@ -2965,35 +2700,11 @@
                 <div class="reviews-summary-card">
                     <div class="rating-overview">
                         <div class="rating-score-big" id="avgRatingDisplay">4.9</div>
-                        <div class="stars-container">★★★★★</div>
+                        <div class="stars-container" id="avgStarsDisplay">★★★★★</div>
                         <div class="rating-count-text" id="totalReviewsCountText">Dựa trên 8 đánh giá thực tế</div>
                     </div>
-                    <div class="rating-bars">
-                        <div class="rating-bar-row">
-                            <span>5 sao</span>
-                            <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
-                            <span style="width: 30px; text-align: right;">92%</span>
-                        </div>
-                        <div class="rating-bar-row">
-                            <span>4 sao</span>
-                            <div class="bar-bg"><div class="bar-fill" style="width: 8%;"></div></div>
-                            <span style="width: 30px; text-align: right;">8%</span>
-                        </div>
-                        <div class="rating-bar-row">
-                            <span>3 sao</span>
-                            <div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div>
-                            <span style="width: 30px; text-align: right;">0%</span>
-                        </div>
-                        <div class="rating-bar-row">
-                            <span>2 sao</span>
-                            <div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div>
-                            <span style="width: 30px; text-align: right;">0%</span>
-                        </div>
-                        <div class="rating-bar-row">
-                            <span>1 sao</span>
-                            <div class="bar-bg"><div class="bar-fill" style="width: 0%;"></div></div>
-                            <span style="width: 30px; text-align: right;">0%</span>
-                        </div>
+                    <div class="rating-bars" id="ratingBarsContainer">
+                        <!-- Tự tính toán động từ reviewsList -->
                     </div>
                     <div class="review-write-cta">
                         <div style="font-size: 12px; font-weight: 600; text-align: center; color: var(--text-muted);">Bạn đã dùng thử xà phòng của chúng tôi?</div>
@@ -3059,7 +2770,7 @@
 
                         <div class="checkout-box">
                             <div class="checkout-box-title">
-                                Địa chỉ nhận hàng 
+                                Địa chỉ nhận hàng
                                 <button type="button" class="edit-address-link" id="openEditAddressBtn">Chỉnh sửa địa chỉ</button>
                             </div>
                             <div class="shipping-info-card">
@@ -3093,7 +2804,11 @@
                                 <div style="font-size: 12.5px; font-weight: 700; color: var(--xmas-red); background: var(--accent-soft); padding: 5px 10px; border-radius: 6px; display: inline-block; margin: 8px 0;">
                                     Mã đơn hàng: <span id="qrOrderCodeText" style="letter-spacing: 0.5px;">#XBHM-8839</span>
                                 </div>
-                                <img src="https://cdn.phototourl.com/anon/2026-11-17-08ca0b2a-f4e1-4e4b-a2af-7454c1426c9b.jpg" alt="Mã QR chuyển khoản ngân hàng">
+                                <img id="qrPaymentImg" src="https://cdn.phototourl.com/anon/2026-11-17-08ca0b2a-f4e1-4e4b-a2af-7454c1426c9b.jpg" alt="Mã QR chuyển khoản ngân hàng">
+                                <div style="font-size: 11.5px; color: var(--text-main); margin: 6px 0; line-height: 1.45;">
+                                    Ngân hàng: <strong>Techcombank (TCB)</strong><br>
+                                    STK: <strong>999983862009</strong> · Chủ TK: <strong>HA VAN THANH</strong>
+                                </div>
                                 <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
                                     Vui lòng nhập chính xác nội dung chuyển khoản là <strong id="qrNoteCodeText">#XBHM-8839</strong> khi quét mã thanh toán.
                                 </div>
@@ -3137,16 +2852,25 @@
                     <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 8px;">Cảm ơn bạn đã ủng hộ <strong>Xà Bông Handmade ✓ · Trường THPT Tân Kỳ 3</strong> · Chúc bạn Giáng Sinh an lành 🎄.</p>
                     <p style="color: var(--text-muted); font-size: 12.5px; margin-bottom: 12px;">Mã đơn hàng của bạn: <strong id="successOrderId" style="color: var(--xmas-red);">#XBHM-8839</strong></p>
 
+                    <div class="order-summary-preview" id="orderSummaryPreviewBox"></div>
+
+                    <div style="margin-bottom: 14px;">
+                        <button type="button" class="zalo-send-bill-btn" id="copyOrderSummaryBtn" style="background: var(--xmas-green);">
+                            📋 Sao chép tóm tắt đơn hàng gửi Zalo
+                        </button>
+                        <button type="button" class="zalo-send-bill-btn" id="copyBillZaloBtn">
+                            💬 Sao chép Zalo: 84+333507317
+                        </button>
+                    </div>
+
+                    <!-- Thông báo riêng khi chọn thanh toán QR ngân hàng -->
                     <div id="qrSuccessNoticeBox" class="qr-zalo-alert-box" style="display: none;">
                         <div style="font-size: 14.5px; font-weight: 700; color: #1E88E5; margin-bottom: 6px;">
                             📦 Shop sẽ kiểm tra đơn hàng và đóng gói!
                         </div>
                         <div style="font-size: 12.5px; color: var(--text-main); line-height: 1.5;">
-                            Bạn đã chọn thanh toán bằng <strong>QR Ngân hàng</strong>. Hãy gửi bill chuyển khoản kèm mã đơn hàng cho shop qua Zalo: <strong>84+333507317</strong> để shop xác nhận nhanh nhất nhé!
+                            Bạn đã chọn thanh toán bằng <strong>QR Ngân hàng</strong>. Hãy dán tóm tắt đơn hàng + ảnh bill chuyển khoản gửi cho shop qua Zalo: <strong>84+333507317</strong> để shop xác nhận nhanh nhất nhé!
                         </div>
-                        <button type="button" class="zalo-send-bill-btn" id="copyBillZaloBtn">
-                            💬 Sao chép Zalo: 84+333507317 để gửi bill
-                        </button>
                     </div>
 
                     <button class="search-btn" id="backToHomeSuccessBtn" style="margin: 0 auto;" type="button">Quay về trang chủ</button>
@@ -3178,7 +2902,6 @@
                 <button class="smart-cart-close" id="closeCartBtn" type="button" title="Đóng giỏ hàng">&times;</button>
             </div>
 
-            <!-- Thanh tiến trình ưu đãi thông minh -->
             <div class="smart-perk-bar">
                 <div style="display: flex; justify-content: space-between; font-weight: 600;">
                     <span id="smartPerkText">🎉 Bạn đã được Miễn phí vận chuyển toàn quốc!</span>
@@ -3192,12 +2915,14 @@
             <div class="smart-cart-body" id="cartDrawerItemsList"></div>
 
             <div class="smart-cart-footer">
-                <!-- Khối nhập mã ưu đãi livestream (không hiển thị gợi ý mã công khai) -->
+                <!-- Ô nhập mã giảm giá (đã ẩn nút bấm nhanh để giữ bí mật cho minigame livestream) -->
                 <div class="promo-box-in-cart" style="margin-bottom: 12px;">
-                    <div class="promo-box-title">🎟️ Mã ưu đãi đặc quyền (20% – 30%)</div>
                     <div class="promo-input-row">
-                        <input type="text" id="promoCodeInput" class="promo-code-input" placeholder="Nhập mã ưu đãi của bạn...">
+                        <input type="text" id="promoCodeInput" class="promo-code-input" placeholder="Nhập mã giảm giá (nếu có)...">
                         <button type="button" class="promo-apply-btn" id="applyPromoBtn">Áp dụng</button>
+                    </div>
+                    <div class="promo-hint-row">
+                        <span>Săn mã giảm giá đặc biệt trong phiên Livestream 20:00 – 21:30 🎁</span>
                     </div>
                     <div class="promo-status-msg" id="promoStatusMsg"></div>
                 </div>
@@ -3208,7 +2933,7 @@
                 </div>
 
                 <div class="smart-summary-row" id="drawerDiscountRow" style="display: none; margin-bottom: 6px;">
-                    <span style="font-size: 12px; color: var(--xmas-green); font-weight: 700;" id="drawerDiscountLabel">Ưu đãi</span>
+                    <span style="font-size: 12px; color: var(--xmas-green); font-weight: 700;" id="drawerDiscountLabel">Giảm giá</span>
                     <span style="font-size: 13px; color: var(--xmas-green); font-weight: 700;" id="drawerDiscountAmount">-0 đ</span>
                 </div>
 
@@ -3224,6 +2949,15 @@
                     <span>Đặt ngay &rarr;</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Modal Lịch sử đơn hàng (localStorage) -->
+    <div class="modal-overlay" id="ordersHistoryModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="closeOrdersModalBtn" type="button">&times;</button>
+            <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 12px;">📦 Đơn hàng đã đặt</h3>
+            <div id="ordersHistoryList"></div>
         </div>
     </div>
 
@@ -3263,7 +2997,7 @@
                 <div class="form-group">
                     <label>Sản phẩm trải nghiệm</label>
                     <select id="revProductSelect">
-                        <option value="Xà Phòng Handmade">Xà Phòng Handmade</option>
+                        <option value="Xà Phòng Handmade Dầu Dừa Tự Nhiên">Xà Phòng Handmade Dầu Dừa Tự Nhiên</option>
                         <option value="Xà Bông Xơ Mướp">Xà Bông Xơ Mướp</option>
                         <option value="Xà Bông Mướp Đắng Tự Nhiên">Xà Bông Mướp Đắng Tự Nhiên</option>
                         <option value="Xà Bông Bạc Hà Trà Xanh">Xà Bông Bạc Hà Trà Xanh</option>
@@ -3305,6 +3039,38 @@
         </div>
     </div>
 
+    <!-- Bottom Sheet Chọn Phiên Bản (dành cho điện thoại / tablet < 1024px) -->
+    <div class="mobile-variant-overlay" id="mobileVariantOverlay">
+        <div class="mobile-variant-sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <span style="font-size:14px; font-weight:700; color:var(--xmas-red);">CHỌN PHIÊN BẢN</span>
+                <button type="button" class="sheet-close-btn" id="closeMobileSheetBtn" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="selected-preview-card">
+                <img src="" id="msThumb" class="selected-thumb" alt="">
+                <div>
+                    <div class="selected-title" id="msTitle"></div>
+                    <div class="selected-subtitle" id="msSubtitle"></div>
+                </div>
+            </div>
+            <div class="option-section-title">
+                Quy cách đóng gói <span id="msSelectedWeightLbl">1 Bánh (90g)</span>
+            </div>
+            <div class="weight-grid" id="msWeightButtonsContainer"></div>
+            <div class="price-display-box">
+                <span class="label">Giá phiên bản</span>
+                <span class="amount" id="msPriceLbl">30.000 đ</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <span class="stock-badge-inline" id="msStockIndicator">Còn hàng sẵn sàng giao</span>
+            </div>
+            <button class="add-to-cart-btn" id="msAddToCartBtn" type="button" style="margin-bottom:0;">
+                Thêm vào giỏ
+            </button>
+        </div>
+    </div>
+
     <footer>
         <button type="button" class="contact-footer-btn" id="openContactFooterBtn">
             ☎️ Liên Hệ
@@ -3314,14 +3080,46 @@
 
     <!-- JavaScript Application Logic -->
     <script>
+        const STORAGE_KEYS = {
+            cart: 'xbhm_cart_v2',
+            promo: 'xbhm_promo_v2',
+            reviews: 'xbhm_reviews_v2',
+            orders: 'xbhm_orders_v2',
+            address: 'xbhm_address_v2',
+            theme: 'xbhm-theme',
+            season: 'xbhm-season'
+        };
+
+        // Cấu hình VietQR động: điền bankCode (vd: 'MB', 'VCB', 'BIDV', 'TCB'...), accountNo, accountName
+        // và đổi enabled: true để tự sinh QR theo đúng số tiền sau giảm giá & mã đơn hàng.
+        const VIETQR_CONFIG = {
+            enabled: true,
+            bankCode: "TCB",
+            accountNo: "999983862009",
+            accountName: "HA VAN THANH",
+            fallbackQrUrl: "https://cdn.phototourl.com/anon/2026-11-17-08ca0b2a-f4e1-4e4b-a2af-7454c1426c9b.jpg"
+        };
+
+        function updateDynamicQrImage(amount, orderId) {
+            const qrImg = document.getElementById('qrPaymentImg');
+            if (!qrImg) return;
+            if (VIETQR_CONFIG.enabled && VIETQR_CONFIG.bankCode && VIETQR_CONFIG.accountNo) {
+                const addInfo = encodeURIComponent(orderId || 'XBHM');
+                const accName = encodeURIComponent(VIETQR_CONFIG.accountName || '');
+                qrImg.src = `https://img.vietqr.io/image/${VIETQR_CONFIG.bankCode}-${VIETQR_CONFIG.accountNo}-compact2.png?amount=${Math.max(0, Math.round(amount))}&addInfo=${addInfo}&accountName=${accName}`;
+            } else {
+                qrImg.src = VIETQR_CONFIG.fallbackQrUrl;
+            }
+        }
+
         const PROMO_CODES = {
-            "XBNOEL20": 20,
-            "XBNOEL22": 22,
-            "XBNOEL24": 24,
-            "XBNOEL25": 25,
-            "XBNOEL26": 26,
-            "XBNOEL28": 28,
-            "XBNOEL30": 30
+            "XABONGNHOM1": 20,
+            "XABONGNHOM2": 22,
+            "XABONGNHOM3": 24,
+            "XABONGNHOM4": 25,
+            "XABONGNHOM5": 26,
+            "XABONGNHOM6": 28,
+            "XABONGNHOM7": 30
         };
 
         const products = [
@@ -3329,13 +3127,21 @@
                 id: 1,
                 tag: "🔥 Bán chạy",
                 badgeClass: "hot-flame",
-                name: "Xà Phòng Handmade",
+                name: "Xà Phòng Handmade Dầu Dừa Tự Nhiên",
                 category: "Dưỡng ẩm & Làm sạch dịu nhẹ",
+                ingredients: ["dau-dua-oliu", "bo-hat-mo-sap-ong"],
                 price: 30000,
+                packPrices: [
+                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 30000 },
+                    { label: "2 Bánh", short: "2 Bánh", price: 55000 },
+                    { label: "3 Bánh", short: "3 Bánh", price: 80000 },
+                    { label: "4 Bánh", short: "4 Bánh", price: 105000 },
+                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 125000 }
+                ],
                 rating: 5,
                 inStock: true,
-                soldCount: 680,
-                image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=600&q=80",
+                soldCount: 48,
+                image: "https://cdn.phototourl.com/anon/2026-12-23-2a5380d8-3da9-4090-996c-79e4db9f739e.png",
                 subtitle: "Làm từ chất béo thực vật (dầu dừa, dầu ô liu, bơ hạt mỡ) & sáp ong tự nhiên",
                 description: "Sản phẩm được chế tác thủ công từ nguồn chất béo thực vật tinh khiết như dầu dừa, dầu ô liu nguyên chất và bơ hạt mỡ, giúp làm sạch dịu nhẹ, giữ ẩm tự nhiên và an toàn cho da."
             },
@@ -3345,10 +3151,18 @@
                 badgeClass: "sold-out",
                 name: "Xà Bông Xơ Mướp",
                 category: "Tẩy tế bào chết dịu nhẹ & Sáng da",
+                ingredients: ["dau-dua-oliu", "xo-muop-muop-dang"],
                 price: 35000,
+                packPrices: [
+                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 35000 },
+                    { label: "2 Bánh", short: "2 Bánh", price: 65000 },
+                    { label: "3 Bánh", short: "3 Bánh", price: 95000 },
+                    { label: "4 Bánh", short: "4 Bánh", price: 125000 },
+                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 150000 }
+                ],
                 rating: 5,
                 inStock: false,
-                soldCount: 245,
+                soldCount: 34,
                 image: "https://cdn.phototourl.com/anon/2026-11-17-bef8eee2-9116-4045-bc02-c83a500c31c2.jpg",
                 subtitle: "Xơ mướp tự nhiên kết hợp phôi xà phòng dầu dừa & dầu ô liu",
                 description: "Sự kết hợp hoàn hảo giữa sợi xơ mướp tự nhiên mềm mại và xà phòng thảo mộc giúp massage thư giãn, loại bỏ tế bào chết nhẹ nhàng và làm thông thoáng lỗ chân lông."
@@ -3359,10 +3173,18 @@
                 badgeClass: "sold-out",
                 name: "Xà Bông Mướp Đắng Tự Nhiên",
                 category: "Làm dịu da & Kháng khuẩn",
+                ingredients: ["dau-dua-oliu", "xo-muop-muop-dang"],
                 price: 32000,
+                packPrices: [
+                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 32000 },
+                    { label: "2 Bánh", short: "2 Bánh", price: 60000 },
+                    { label: "3 Bánh", short: "3 Bánh", price: 88000 },
+                    { label: "4 Bánh", short: "4 Bánh", price: 115000 },
+                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 138000 }
+                ],
                 rating: 4,
                 inStock: false,
-                soldCount: 310,
+                soldCount: 39,
                 image: "https://cdn.phototourl.com/anon/2026-11-17-4a7b9ed2-824a-4090-9fe6-e3acbf0e9731.jpg",
                 subtitle: "Tinh chất mướp đắng tươi & dầu thực vật nguyên chất",
                 description: "Sản phẩm thủ công giàu vitamin C và chất chống oxy hóa từ mướp đắng tươi, giúp kháng khuẩn, hỗ trợ giảm mụn lưng và làm dịu vùng da nhạy cảm."
@@ -3373,24 +3195,32 @@
                 badgeClass: "sold-out",
                 name: "Xà Bông Bạc Hà Trà Xanh",
                 category: "Sảng khoái & Thư giãn",
+                ingredients: ["dau-dua-oliu", "bo-hat-mo-sap-ong"],
                 price: 38000,
+                packPrices: [
+                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 38000 },
+                    { label: "2 Bánh", short: "2 Bánh", price: 72000 },
+                    { label: "3 Bánh", short: "3 Bánh", price: 105000 },
+                    { label: "4 Bánh", short: "4 Bánh", price: 138000 },
+                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 165000 }
+                ],
                 rating: 5,
                 inStock: false,
-                soldCount: 420,
+                soldCount: 45,
                 image: "https://cdn.phototourl.com/anon/2026-11-17-ad107c0e-a35e-423d-ab94-673165fa72da.webp",
                 subtitle: "Lá trà xanh nguyên chất kết hợp tinh dầu bạc hà mát lạnh",
                 description: "Mang lại cảm giác sảng khoái tức thì với hương thơm bạc hà mát lạnh kết hợp bột trà xanh chống oxy hóa mạnh mẽ."
             }
         ];
 
-        let reviewsList = [
+        const defaultReviewsList = [
             {
                 id: 1,
                 name: "Nguyễn Minh Anh",
-                product: "Xà Phòng Handmade",
+                product: "Xà Phòng Handmade Dầu Dừa Tự Nhiên",
                 stars: 5,
                 date: "Hôm qua",
-                comment: "Bánh xà phòng 90g cầm rất chắc tay, thơm nhẹ tự nhiên, rửa tay hay tắm đều tạo bọt mịn mà không làm khô da. Mình mua hẳn gói 5 bánh 125k dùng dần siêu tiết kiệm!",
+                comment: "Bánh xà phòng 90g cầm rất chắc tay, thơm nhẹ dầu dừa tự nhiên, rửa tay hay tắm đều tạo bọt mịn mà không làm khô da. Mình mua hẳn gói 5 bánh 125k dùng dần siêu tiết kiệm!",
                 shopReply: "Xà Bông Handmade ✓ · Trường THPT Tân Kỳ 3 cảm ơn bạn đã tin tưởng và ủng hộ gói 5 bánh của shop ạ!"
             },
             {
@@ -3423,7 +3253,7 @@
             {
                 id: 5,
                 name: "Vũ Thanh Thảo",
-                product: "Xà Phòng Handmade",
+                product: "Xà Phòng Handmade Dầu Dừa Tự Nhiên",
                 stars: 5,
                 date: "5 ngày trước",
                 comment: "Giá 30k cho 1 bánh 90g quá chất lượng so với xà phòng thủ công ngoài thị trường. Mua 2 bánh 55k tặng mẹ mà mẹ khen nức nở.",
@@ -3450,7 +3280,7 @@
             {
                 id: 8,
                 name: "Bùi Tuấn Kiệt",
-                product: "Xà Phòng Handmade",
+                product: "Xà Phòng Handmade Dầu Dừa Tự Nhiên",
                 stars: 5,
                 date: "2 tuần trước",
                 comment: "Giao hàng nhanh, đóng gói cẩn thận, mùi dầu dừa và sáp ong thoang thoảng rất thư giãn.",
@@ -3458,23 +3288,230 @@
             }
         ];
 
-        let currentSelectedProduct = products[0];
-        let currentSelectedWeight = "1 Bánh (90g)";
-        let currentSelectedPrice = 30000;
-        let currentActiveOrderId = "";
-        let selectedPaymentMethod = "cod";
-        let appliedPromo = null;
-        let toastTimer = null;
-        let cartItems = [
+        const defaultCartItems = [
             {
                 id: 1,
-                name: "Xà Phòng Handmade",
+                name: products[0].name,
                 weight: "1 Bánh (90g)",
                 price: 30000,
                 qty: 1,
                 image: products[0].image
             }
         ];
+
+        const defaultAddress = {
+            name: "Nguyễn Văn A",
+            phone: "0912345678",
+            address: "Số 12, Đường Mẫu, Phường Bến Thành, TP. Hồ Chí Minh"
+        };
+
+        // Helpers lưu/đọc localStorage an toàn
+        function loadLS(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        function saveLS(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+
+        let reviewsList = loadLS(STORAGE_KEYS.reviews, defaultReviewsList);
+        let cartItems = loadLS(STORAGE_KEYS.cart, defaultCartItems);
+        let appliedPromo = loadLS(STORAGE_KEYS.promo, null);
+        let orderHistory = loadLS(STORAGE_KEYS.orders, []);
+        let shippingAddress = loadLS(STORAGE_KEYS.address, defaultAddress);
+
+        let currentSelectedProduct = products[0];
+        let currentPackIndex = 0;
+        let currentSelectedWeight = products[0].packPrices[0].label;
+        let currentSelectedPrice = products[0].packPrices[0].price;
+        let currentActiveOrderId = "";
+        let lastCompletedOrderSummary = "";
+        let selectedPaymentMethod = "cod";
+        let currentReviewFilter = "all";
+        let toastTimer = null;
+
+        // Dữ liệu popup mua hàng góc trái dưới
+        const fakePurchaseFeed = [
+            { ho: "Nguyễn", ten: "Anh", productId: 1, time: "2 phút trước" },
+            { ho: "Trần", ten: "Bảo", productId: 2, time: "5 phút trước" },
+            { ho: "Lê", ten: "Hà", productId: 4, time: "8 phút trước" },
+            { ho: "Phạm", ten: "Nam", productId: 1, time: "11 phút trước" },
+            { ho: "Vũ", ten: "Thảo", productId: 3, time: "14 phút trước" },
+            { ho: "Đặng", ten: "Quân", productId: 1, time: "17 phút trước" },
+            { ho: "Hoàng", ten: "Diệp", productId: 2, time: "21 phút trước" },
+            { ho: "Bùi", ten: "Kiệt", productId: 1, time: "25 phút trước" },
+            { ho: "Đỗ", ten: "Linh", productId: 3, time: "29 phút trước" },
+            { ho: "Ngô", ten: "Minh", productId: 4, time: "34 phút trước" }
+        ];
+        let popupIndex = 0;
+        let popupHideTimer = null;
+        let popupIntervalTimer = null;
+        let popupDismissed = false;
+
+        function startPurchasePopupLoop() {
+            const popupEl = document.getElementById('purchasePopup');
+            const closeBtn = document.getElementById('closePurchasePopupBtn');
+            if (!popupEl) return;
+
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                popupEl.classList.remove('show');
+                popupDismissed = true;
+                clearTimeout(popupHideTimer);
+                clearInterval(popupIntervalTimer);
+            });
+
+            popupEl.addEventListener('click', function() {
+                const pid = parseInt(this.getAttribute('data-product-id') || '1', 10);
+                selectProduct(pid);
+                switchView('shop');
+                const sb = document.querySelector('.sidebar-panel');
+                if (sb && window.innerWidth < 1024) {
+                    sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+
+            function showNextPopup() {
+                if (popupDismissed) return;
+                const entry = fakePurchaseFeed[popupIndex % fakePurchaseFeed.length];
+                popupIndex++;
+                const prod = products.find(p => p.id === entry.productId) || products[0];
+
+                popupEl.setAttribute('data-product-id', String(prod.id));
+                document.getElementById('popupProductThumb').src = prod.image;
+                document.getElementById('popupMessageText').innerHTML =
+                    `<strong>${entry.ho} **** ${entry.ten}</strong> đã mua (${prod.name})`;
+                document.getElementById('popupTimeText').innerText = entry.time;
+
+                popupEl.classList.add('show');
+                clearTimeout(popupHideTimer);
+                popupHideTimer = setTimeout(() => {
+                    popupEl.classList.remove('show');
+                }, 4800);
+            }
+
+            setTimeout(showNextPopup, 2200);
+            popupIntervalTimer = setInterval(showNextPopup, 9500);
+        }
+
+        function formatPackK(price) {
+            return Math.round(price / 1000) + 'k';
+        }
+
+        function renderPackOptions() {
+            const packs = currentSelectedProduct.packPrices;
+            if (currentPackIndex >= packs.length) currentPackIndex = 0;
+
+            const chosen = packs[currentPackIndex];
+            currentSelectedWeight = chosen.label;
+            currentSelectedPrice = chosen.price;
+
+            const filterContainer = document.getElementById('filterPackButtons');
+            const weightContainer = document.getElementById('weightButtonsContainer');
+
+            filterContainer.innerHTML = packs.map((pk, idx) => `
+                <button class="size-tag-btn ${idx === currentPackIndex ? 'active' : ''}" type="button" data-pack-index="${idx}">
+                    <span>${pk.label}</span> <strong>${formatPackK(pk.price)}</strong>
+                </button>
+            `).join('');
+
+            weightContainer.innerHTML = packs.map((pk, idx) => `
+                <button class="weight-btn ${idx === currentPackIndex ? 'active' : ''}" ${idx === packs.length - 1 ? 'style="grid-column: span 2;"' : ''} type="button" data-pack-index="${idx}">
+                    ${pk.short} - ${formatPackK(pk.price)}
+                </button>
+            `).join('');
+
+            document.getElementById('selectedWeightLbl').innerText = currentSelectedWeight;
+            const priceEl = document.getElementById('sbPriceLbl');
+            priceEl.innerText = currentSelectedPrice.toLocaleString('vi-VN') + ' đ';
+
+            filterContainer.querySelectorAll('[data-pack-index]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    selectPackByIndex(parseInt(this.getAttribute('data-pack-index'), 10));
+                });
+            });
+            weightContainer.querySelectorAll('[data-pack-index]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    selectPackByIndex(parseInt(this.getAttribute('data-pack-index'), 10));
+                });
+            });
+
+            // Sync Mobile Bottom Sheet
+            const msWeightContainer = document.getElementById('msWeightButtonsContainer');
+            if (msWeightContainer) {
+                msWeightContainer.innerHTML = packs.map((pk, idx) => `
+                    <button class="weight-btn ${idx === currentPackIndex ? 'active' : ''}" ${idx === packs.length - 1 ? 'style="grid-column: span 2;"' : ''} type="button" data-pack-index="${idx}">
+                        ${pk.short} - ${formatPackK(pk.price)}
+                    </button>
+                `).join('');
+                document.getElementById('msSelectedWeightLbl').innerText = currentSelectedWeight;
+                document.getElementById('msPriceLbl').innerText = currentSelectedPrice.toLocaleString('vi-VN') + ' đ';
+                msWeightContainer.querySelectorAll('[data-pack-index]').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        selectPackByIndex(parseInt(this.getAttribute('data-pack-index'), 10));
+                    });
+                });
+            }
+        }
+
+        function openMobileVariantSheet() {
+            const overlay = document.getElementById('mobileVariantOverlay');
+            if (overlay) overlay.classList.add('open');
+        }
+        function closeMobileVariantSheet() {
+            const overlay = document.getElementById('mobileVariantOverlay');
+            if (overlay) overlay.classList.remove('open');
+        }
+
+        function selectPackByIndex(idx) {
+            currentPackIndex = idx;
+            renderPackOptions();
+            const priceEl = document.getElementById('sbPriceLbl');
+            priceEl.style.transform = 'scale(1.1)';
+            setTimeout(() => { priceEl.style.transform = 'scale(1)'; }, 200);
+        }
+
+        function getFilteredProducts() {
+            const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+            const maxPrice = parseInt(document.getElementById('priceRange').value, 10) || 40000;
+            const sortVal = document.getElementById('sortSelect').value;
+
+            const checkedIngredients = Array.from(document.querySelectorAll('.ingredient-checkbox:checked'))
+                .map(cb => cb.value);
+
+            let filtered = products.filter(p => {
+                const matchSearch = !query ||
+                    p.name.toLowerCase().includes(query) ||
+                    p.subtitle.toLowerCase().includes(query) ||
+                    p.description.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query);
+                const matchPrice = p.price <= maxPrice;
+                const matchIngredient = checkedIngredients.length === 0
+                    ? false
+                    : p.ingredients.some(ing => checkedIngredients.includes(ing));
+                return matchSearch && matchPrice && matchIngredient;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => b.soldCount - a.soldCount);
+            }
+
+            return filtered;
+        }
+
+        function refreshProductGrid() {
+            renderProducts(getFilteredProducts());
+        }
 
         function getCartTotals() {
             const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -3491,8 +3528,9 @@
 
             if (!code) {
                 appliedPromo = null;
+                saveLS(STORAGE_KEYS.promo, null);
                 statusEl.className = 'promo-status-msg error';
-                statusEl.innerText = 'Vui lòng nhập mã ưu đãi trước khi áp dụng.';
+                statusEl.innerText = 'Vui lòng nhập mã giảm giá hợp lệ.';
                 renderSmartCartItems();
                 return;
             }
@@ -3500,14 +3538,16 @@
             if (Object.prototype.hasOwnProperty.call(PROMO_CODES, code)) {
                 const percent = PROMO_CODES[code];
                 appliedPromo = { code, percent };
+                saveLS(STORAGE_KEYS.promo, appliedPromo);
                 if (inputEl) inputEl.value = code;
                 statusEl.className = 'promo-status-msg success';
-                statusEl.innerText = `✓ Đã kích hoạt mã ${code} (Giảm ${percent}%)`;
-                showToast(`Áp dụng thành công mã ${code} - Giảm ${percent}%!`);
+                statusEl.innerText = `✓ Đã áp dụng mã ${code} (Giảm ${percent}%)`;
+                showToast(`Áp dụng mã ${code} - Giảm ${percent}%!`);
             } else {
                 appliedPromo = null;
+                saveLS(STORAGE_KEYS.promo, null);
                 statusEl.className = 'promo-status-msg error';
-                statusEl.innerText = 'Mã ưu đãi không đúng hoặc đã hết hạn.';
+                statusEl.innerText = 'Mã không hợp lệ hoặc đã hết hạn.';
             }
             renderSmartCartItems();
         }
@@ -3517,7 +3557,12 @@
             if (!container) return;
             const isMobile = window.innerWidth < 768;
             const flakeCount = isMobile ? 22 : 42;
-            const symbols = ['❄', '❅', '✼', '•'];
+            const season = document.documentElement.getAttribute('data-season') || 'noel';
+            const symbols = season === 'botanical'
+                ? ['🍃', '🌿', '•']
+                : season === 'tet'
+                    ? ['✿', '🌸', '✦']
+                    : ['❄', '❅', '✼', '•'];
 
             container.innerHTML = '';
             for (let i = 0; i < flakeCount; i++) {
@@ -3536,13 +3581,12 @@
                 flake.style.animationDuration = duration + 's';
                 flake.style.animationDelay = delay + 's';
                 flake.style.setProperty('--drift', drift);
-
                 container.appendChild(flake);
             }
         }
 
         function initTheme() {
-            const savedTheme = localStorage.getItem('xbhm-theme') || 'light';
+            const savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
             applyTheme(savedTheme);
         }
 
@@ -3555,7 +3599,32 @@
                 document.documentElement.removeAttribute('data-theme');
                 if (iconEl) iconEl.innerText = '🌙';
             }
-            localStorage.setItem('xbhm-theme', theme);
+            localStorage.setItem(STORAGE_KEYS.theme, theme);
+        }
+
+        function initSeason() {
+            const saved = localStorage.getItem(STORAGE_KEYS.season) || 'noel';
+            applySeason(saved, false);
+        }
+
+        function applySeason(season, notify = true) {
+            if (season === 'noel') {
+                document.documentElement.removeAttribute('data-season');
+            } else {
+                document.documentElement.setAttribute('data-season', season);
+            }
+            const sel = document.getElementById('seasonSelect');
+            if (sel) sel.value = season;
+            localStorage.setItem(STORAGE_KEYS.season, season);
+            initSnowfall();
+            if (notify) {
+                const labelMap = {
+                    noel: '🎄 Đã chuyển sang giao diện Giáng Sinh',
+                    botanical: '🌿 Đã chuyển sang giao diện Xanh Botanical',
+                    tet: '🌼 Đã chuyển sang giao diện Tết 2027'
+                };
+                showToast(labelMap[season] || 'Đã đổi giao diện');
+            }
         }
 
         function showToast(msg) {
@@ -3578,10 +3647,10 @@
                     }
                 });
             }, { threshold: 0.1 });
-
             document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
         }
 
+        // Đồng hồ thời gian thực, lời chào & đếm ngược đến 20:00 (Livestream)
         function updateRealtimeClockAndGreeting() {
             const now = new Date();
             const hours = now.getHours();
@@ -3596,28 +3665,124 @@
             const year = now.getFullYear();
 
             let greeting = "Chào Buổi Sáng ⛅️";
-            if (hours >= 5 && hours < 11) {
-                greeting = "Chào Buổi Sáng ⛅️";
-            } else if (hours >= 11 && hours < 14) {
-                greeting = "Chào Buổi Trưa ☀️";
-            } else if (hours >= 14 && hours < 18) {
-                greeting = "Chào Buổi Chiều 🌤️";
-            } else {
-                greeting = "Chào Buổi Tối 🌙";
-            }
+            if (hours >= 5 && hours < 11) greeting = "Chào Buổi Sáng ⛅️";
+            else if (hours >= 11 && hours < 14) greeting = "Chào Buổi Trưa ☀️";
+            else if (hours >= 14 && hours < 18) greeting = "Chào Buổi Chiều 🌤️";
+            else greeting = "Chào Buổi Tối 🌙";
 
-            const greetingEl = document.getElementById('greetingMessage');
-            const clockEl = document.getElementById('realtimeClockDisplay');
-            if (greetingEl) greetingEl.innerText = greeting;
-            if (clockEl) clockEl.innerText = `${hoursStr}:${minutes}:${seconds} · ${dayName}, ${day}/${month}/${year}`;
+            document.getElementById('greetingMessage').innerText = greeting;
+            document.getElementById('realtimeClockDisplay').innerText = `${hoursStr}:${minutes}:${seconds} · ${dayName}, ${day}/${month}/${year}`;
+
+            // Đếm ngược Livestream 20:00 - 21:30 hàng ngày
+            const liveStart = new Date(now);
+            liveStart.setHours(20, 0, 0, 0);
+            const liveEnd = new Date(now);
+            liveEnd.setHours(21, 30, 0, 0);
+            const countdownEl = document.getElementById('livestreamCountdownText');
+
+            if (now >= liveStart && now <= liveEnd) {
+                countdownEl.innerText = "ĐANG LIVESTREAM · 20:00 – 21:30";
+            } else {
+                let target = liveStart;
+                if (now > liveEnd) {
+                    target = new Date(liveStart.getTime() + 24 * 60 * 60 * 1000);
+                }
+                const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+                const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+                const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+                const s = String(diffSec % 60).padStart(2, '0');
+                countdownEl.innerText = `Livestream 20:00 · Còn ${h}:${m}:${s}`;
+            }
+        }
+
+        function syncAddressUI() {
+            document.getElementById('displayReceiverNamePhone').innerText = `${shippingAddress.name} · ${shippingAddress.phone}`;
+            document.getElementById('displayReceiverAddress').innerText = shippingAddress.address;
+            document.getElementById('inputReceiverName').value = shippingAddress.name;
+            document.getElementById('inputReceiverPhone').value = shippingAddress.phone;
+            document.getElementById('inputReceiverAddress').value = shippingAddress.address;
+        }
+
+        function updateOrdersBadge() {
+            document.getElementById('ordersCountBadge').innerText = orderHistory.length;
+        }
+
+        function renderOrdersHistoryModal() {
+            const container = document.getElementById('ordersHistoryList');
+            if (orderHistory.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 24px 10px; color: var(--text-muted); font-size: 13px;">Bạn chưa có đơn hàng nào được lưu trên thiết bị này.</div>`;
+                return;
+            }
+            container.innerHTML = orderHistory.map(order => `
+                <div class="order-history-card">
+                    <div class="order-history-head">
+                        <span>${order.id}</span>
+                        <span>${order.total.toLocaleString('vi-VN')} đ</span>
+                    </div>
+                    <div style="color: var(--text-muted); font-size: 11px; margin-bottom: 4px;">${order.createdAt} · ${order.method === 'qr' ? 'QR Ngân hàng' : 'COD'}</div>
+                    <div style="line-height: 1.4;">${order.items.map(i => `• ${i.name} (${i.weight}) x${i.qty}`).join('<br>')}</div>
+                    ${order.promoCode ? `<div style="color: var(--xmas-green); font-weight: 600; margin-top: 4px;">Mã đã dùng: ${order.promoCode} (-${order.discountPercent}%)</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function buildOrderSummaryText(order) {
+            const lines = [
+                `🛒 ĐƠN HÀNG: ${order.id}`,
+                `Thời gian: ${order.createdAt}`,
+                `Người nhận: ${order.address.name} - ${order.address.phone}`,
+                `Địa chỉ: ${order.address.address}`,
+                `Sản phẩm:`,
+                ...order.items.map(i => `- ${i.name} (${i.weight}) x${i.qty}: ${(i.price * i.qty).toLocaleString('vi-VN')} đ`),
+                `Tạm tính: ${order.subtotal.toLocaleString('vi-VN')} đ`
+            ];
+            if (order.promoCode && order.discountAmount > 0) {
+                lines.push(`Mã giảm giá (${order.promoCode} -${order.discountPercent}%): -${order.discountAmount.toLocaleString('vi-VN')} đ`);
+            }
+            lines.push(`Phí giao hàng: Miễn phí`);
+            lines.push(`Tổng thanh toán: ${order.total.toLocaleString('vi-VN')} đ`);
+            lines.push(`Thanh toán: ${order.method === 'qr' ? 'Chuyển khoản QR Ngân hàng' : 'Thanh toán khi nhận hàng (COD)'}`);
+            return lines.join('\n');
+        }
+
+        function copyTextSafe(text, onDone) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onDone).catch(() => {
+                    fallbackCopy(text, onDone);
+                });
+            } else {
+                fallbackCopy(text, onDone);
+            }
+        }
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (onDone) onDone();
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            initSnowfall();
             initTheme();
+            initSeason();
             initScrollReveal();
             updateRealtimeClockAndGreeting();
             setInterval(updateRealtimeClockAndGreeting, 1000);
+            syncAddressUI();
+            updateOrdersBadge();
+            startPurchasePopupLoop();
+
+            if (appliedPromo) {
+                const promoInput = document.getElementById('promoCodeInput');
+                const statusEl = document.getElementById('promoStatusMsg');
+                if (promoInput) promoInput.value = appliedPromo.code;
+                if (statusEl) {
+                    statusEl.className = 'promo-status-msg success';
+                    statusEl.innerText = `✓ Đã áp dụng mã ${appliedPromo.code} (Giảm ${appliedPromo.percent}%)`;
+                }
+            }
 
             document.getElementById('themeToggleBtn').addEventListener('click', function() {
                 const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -3626,14 +3791,41 @@
                 showToast(nextTheme === 'dark' ? 'Đã bật chế độ tối 🌙' : 'Đã bật chế độ sáng ☀️');
             });
 
-            renderProducts(products);
-            renderReviews(reviewsList);
+            document.getElementById('seasonSelect').addEventListener('change', function() {
+                applySeason(this.value, true);
+            });
+
+            // Mobile Bottom Sheet listeners
+            const msOverlay = document.getElementById('mobileVariantOverlay');
+            document.getElementById('closeMobileSheetBtn').addEventListener('click', closeMobileVariantSheet);
+            msOverlay.addEventListener('click', function(e) {
+                if (e.target === msOverlay) closeMobileVariantSheet();
+            });
+            document.getElementById('msAddToCartBtn').addEventListener('click', function() {
+                if (currentSelectedProduct.inStock) {
+                    closeMobileVariantSheet();
+                    addProductToCart();
+                }
+            });
+
+            refreshProductGrid();
+            updateReviewSummaryAndBars();
+            filterReviews('all');
             updateCartBadge();
             updateSidebarDetails(currentSelectedProduct);
 
+            // Lịch sử đơn hàng
+            document.getElementById('openOrdersBtn').addEventListener('click', function() {
+                renderOrdersHistoryModal();
+                document.getElementById('ordersHistoryModal').classList.add('open');
+            });
+            document.getElementById('closeOrdersModalBtn').addEventListener('click', function() {
+                document.getElementById('ordersHistoryModal').classList.remove('open');
+            });
+
+            // Sự kiện mã giảm giá
             document.getElementById('applyPromoBtn').addEventListener('click', function() {
-                const val = document.getElementById('promoCodeInput').value;
-                applyPromoCode(val);
+                applyPromoCode(document.getElementById('promoCodeInput').value);
             });
             document.getElementById('promoCodeInput').addEventListener('keydown', function(e) {
                 if (e.key === 'Enter') {
@@ -3642,6 +3834,7 @@
                 }
             });
 
+            // Nút Liên Hệ Zalo
             document.getElementById('openContactFooterBtn').addEventListener('click', function() {
                 document.getElementById('contactZaloModal').classList.add('open');
             });
@@ -3649,82 +3842,66 @@
                 document.getElementById('contactZaloModal').classList.remove('open');
             });
             document.getElementById('copyZaloBtn').addEventListener('click', function() {
-                navigator.clipboard.writeText('84+333507317').then(() => {
-                    this.innerText = '✓ Đã sao chép Zalo: 84+333507317';
+                const btn = this;
+                copyTextSafe('84+333507317', () => {
+                    btn.innerText = '✓ Đã sao chép Zalo: 84+333507317';
                     showToast('Đã sao chép số Zalo: 84+333507317');
-                    setTimeout(() => {
-                        this.innerText = 'Sao chép số Zalo';
-                    }, 2200);
+                    setTimeout(() => { btn.innerText = 'Sao chép số Zalo'; }, 2200);
                 });
             });
 
+            // Sao chép tóm tắt đơn & Zalo ở màn hình đặt hàng thành công
+            document.getElementById('copyOrderSummaryBtn').addEventListener('click', function() {
+                const btn = this;
+                copyTextSafe(lastCompletedOrderSummary, () => {
+                    btn.innerText = '✓ Đã sao chép tóm tắt đơn hàng!';
+                    showToast('Đã sao chép đơn hàng, bạn dán gửi Zalo nhé!');
+                    setTimeout(() => { btn.innerText = '📋 Sao chép tóm tắt đơn hàng gửi Zalo'; }, 2400);
+                });
+            });
             document.getElementById('copyBillZaloBtn').addEventListener('click', function() {
-                navigator.clipboard.writeText('84+333507317').then(() => {
-                    this.innerText = `✓ Đã sao chép Zalo: 84+333507317`;
-                    showToast('Đã sao chép Zalo để gửi bill chuyển khoản!');
-                    setTimeout(() => {
-                        this.innerText = `💬 Sao chép Zalo: 84+333507317 để gửi bill`;
-                    }, 2400);
+                const btn = this;
+                copyTextSafe('84+333507317', () => {
+                    btn.innerText = '✓ Đã sao chép Zalo: 84+333507317';
+                    showToast('Đã sao chép số Zalo shop!');
+                    setTimeout(() => { btn.innerText = '💬 Sao chép Zalo: 84+333507317'; }, 2400);
                 });
             });
 
+            // Giỏ hàng thông minh
             const smartCartOverlay = document.getElementById('smartCartOverlay');
             document.getElementById('openCartBtn').addEventListener('click', openSmartCartModal);
             document.getElementById('closeCartBtn').addEventListener('click', closeSmartCartModal);
             smartCartOverlay.addEventListener('click', function(e) {
-                if (e.target === smartCartOverlay) {
-                    closeSmartCartModal();
-                }
+                if (e.target === smartCartOverlay) closeSmartCartModal();
             });
             document.getElementById('goToCheckoutBtn').addEventListener('click', function() {
                 switchView('checkout');
             });
 
+            // Thêm vào giỏ
             document.getElementById('addToCartMainBtn').addEventListener('click', function() {
-                if(currentSelectedProduct.inStock) {
+                if (currentSelectedProduct.inStock) {
                     addProductToCart();
                 } else {
                     alert('Sản phẩm này hiện đang hết hàng. Vui lòng chọn sản phẩm có sẵn!');
                 }
             });
 
-            function selectPackOption(packName, packPrice) {
-                currentSelectedWeight = packName;
-                currentSelectedPrice = packPrice;
-                document.getElementById('selectedWeightLbl').innerText = currentSelectedWeight;
-                const priceEl = document.getElementById('sbPriceLbl');
-                priceEl.innerText = currentSelectedPrice.toLocaleString() + ' đ';
-                priceEl.style.transform = 'scale(1.1)';
-                setTimeout(() => { priceEl.style.transform = 'scale(1)'; }, 200);
-
-                document.querySelectorAll('#weightButtonsContainer .weight-btn').forEach(b => {
-                    b.classList.toggle('active', b.getAttribute('data-weight') === packName);
-                });
-                document.querySelectorAll('#filterPackButtons .size-tag-btn').forEach(b => {
-                    b.classList.toggle('active', b.getAttribute('data-pack') === packName);
-                });
-            }
-
-            document.querySelectorAll('#weightButtonsContainer .weight-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    selectPackOption(this.getAttribute('data-weight'), parseInt(this.getAttribute('data-price')));
-                });
-            });
-
-            document.querySelectorAll('#filterPackButtons .size-tag-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    selectPackOption(this.getAttribute('data-pack'), parseInt(this.getAttribute('data-price')));
-                });
-            });
-
-            document.getElementById('searchExecBtn').addEventListener('click', executeSearch);
-            document.getElementById('searchInput').addEventListener('input', executeSearch);
+            // Bộ lọc kết hợp (search + ingredient checkboxes + price + sort)
+            document.getElementById('searchExecBtn').addEventListener('click', refreshProductGrid);
+            document.getElementById('searchInput').addEventListener('input', refreshProductGrid);
             document.getElementById('resetFilterBtn').addEventListener('click', resetFilters);
             document.getElementById('priceRange').addEventListener('input', function() {
-                updatePriceFilter(this.value);
+                document.getElementById('maxPriceLbl').innerText = parseInt(this.value, 10).toLocaleString('vi-VN') + ' đ';
+                refreshProductGrid();
             });
-            document.getElementById('sortSelect').addEventListener('change', sortProducts);
+            document.getElementById('sortSelect').addEventListener('change', refreshProductGrid);
+            document.querySelectorAll('.ingredient-checkbox').forEach(cb => {
+                cb.addEventListener('change', refreshProductGrid);
+            });
 
+            // Địa chỉ nhận hàng
             document.getElementById('openEditAddressBtn').addEventListener('click', function() {
                 document.getElementById('editAddressModal').classList.add('open');
             });
@@ -3733,16 +3910,18 @@
             });
             document.getElementById('editAddressForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                const newName = document.getElementById('inputReceiverName').value.trim();
-                const newPhone = document.getElementById('inputReceiverPhone').value.trim();
-                const newAddr = document.getElementById('inputReceiverAddress').value.trim();
-                
-                document.getElementById('displayReceiverNamePhone').innerText = `${newName} · ${newPhone}`;
-                document.getElementById('displayReceiverAddress').innerText = newAddr;
+                shippingAddress = {
+                    name: document.getElementById('inputReceiverName').value.trim(),
+                    phone: document.getElementById('inputReceiverPhone').value.trim(),
+                    address: document.getElementById('inputReceiverAddress').value.trim()
+                };
+                saveLS(STORAGE_KEYS.address, shippingAddress);
+                syncAddressUI();
                 document.getElementById('editAddressModal').classList.remove('open');
                 showToast('Đã cập nhật địa chỉ nhận hàng!');
             });
 
+            // Đánh giá
             document.getElementById('openReviewModalBtn').addEventListener('click', openReviewModal);
             document.getElementById('closeModalBtn').addEventListener('click', closeReviewModal);
             document.getElementById('reviewForm').addEventListener('submit', submitNewReview);
@@ -3751,11 +3930,12 @@
                 pill.addEventListener('click', function() {
                     document.querySelectorAll('.review-filter-pill').forEach(p => p.classList.remove('active'));
                     this.classList.add('active');
-                    const filterVal = this.getAttribute('data-filter');
-                    filterReviews(filterVal);
+                    currentReviewFilter = this.getAttribute('data-filter');
+                    filterReviews(currentReviewFilter);
                 });
             });
 
+            // Chuyển view & thanh toán
             document.getElementById('backToShopFromCheckout').addEventListener('click', function(e) {
                 e.preventDefault();
                 switchView('shop');
@@ -3770,15 +3950,9 @@
                 opt.addEventListener('click', function() {
                     document.querySelectorAll('.payment-method-option').forEach(o => o.classList.remove('selected'));
                     this.classList.add('selected');
-                    const radio = this.querySelector('input');
-                    radio.checked = true;
+                    this.querySelector('input').checked = true;
                     selectedPaymentMethod = this.getAttribute('data-method');
-
-                    if (selectedPaymentMethod === 'qr') {
-                        qrPanel.classList.add('visible');
-                    } else {
-                        qrPanel.classList.remove('visible');
-                    }
+                    qrPanel.classList.toggle('visible', selectedPaymentMethod === 'qr');
                 });
             });
         });
@@ -3786,9 +3960,9 @@
         function renderProducts(list) {
             const grid = document.getElementById('productsGrid');
             document.getElementById('productCountNum').innerText = list.length;
-            
+
             if (list.length === 0) {
-                grid.innerHTML = `<div style="grid-column: span 2; text-align:center; padding: 30px; color: var(--text-muted);">Không tìm thấy sản phẩm phù hợp.</div>`;
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 30px; color: var(--text-muted); background: var(--surface-color); border-radius: 14px; border: 1px solid var(--border-color);">Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.</div>`;
                 return;
             }
 
@@ -3804,7 +3978,7 @@
                             <div class="product-name">${p.name}</div>
                             <div class="product-sales-count">🔥 Đã bán: ${p.soldCount} lượt</div>
                             <div class="product-desc-short">${p.description}</div>
-                            <div class="product-price">Chỉ từ ${p.price.toLocaleString()} đ / 1 bánh (90g)</div>
+                            <div class="product-price">Chỉ từ ${p.price.toLocaleString('vi-VN')} đ / 1 bánh (90g)</div>
                         </div>
                         <div class="product-card-footer">
                             <span>${p.rating}.0 ★★★★★</span>
@@ -3814,32 +3988,35 @@
                 </div>
             `).join('');
 
-            document.querySelectorAll('.product-card').forEach(card => {
+            grid.querySelectorAll('.product-card').forEach(card => {
                 card.addEventListener('click', function() {
-                    const id = parseInt(this.getAttribute('data-id'));
-                    selectProduct(id);
+                    selectProduct(parseInt(this.getAttribute('data-id'), 10));
                 });
             });
         }
 
-        function selectProduct(id) {
-            currentSelectedProduct = products.find(p => p.id === id);
+        function selectProduct(id, openSheetOnMobile = true) {
+            const found = products.find(p => p.id === id);
+            if (!found) return;
+            currentSelectedProduct = found;
             updateSidebarDetails(currentSelectedProduct);
-            renderProducts(products);
+            refreshProductGrid();
+            if (openSheetOnMobile && window.innerWidth < 1024) {
+                openMobileVariantSheet();
+            }
         }
 
         function updateSidebarDetails(p) {
             document.getElementById('sbThumb').src = p.image;
             document.getElementById('sbTitle').innerText = p.name;
             document.getElementById('sbSubtitle').innerText = p.subtitle;
-            document.getElementById('sbPriceLbl').innerText = currentSelectedPrice.toLocaleString() + ' đ';
-            document.getElementById('selectedWeightLbl').innerText = currentSelectedWeight;
             document.getElementById('sidebarRatingStars').innerText = '★'.repeat(p.rating);
-            
+            renderPackOptions();
+
             const stockIndicator = document.getElementById('sbStockIndicator');
             const addToCartBtn = document.getElementById('addToCartMainBtn');
 
-            if(p.inStock) {
+            if (p.inStock) {
                 stockIndicator.className = 'stock-badge-inline';
                 stockIndicator.innerText = 'Còn hàng sẵn sàng giao';
                 addToCartBtn.disabled = false;
@@ -3850,12 +4027,32 @@
                 addToCartBtn.disabled = true;
                 addToCartBtn.innerText = 'Sản phẩm đã hết hàng';
             }
+
+            const msThumb = document.getElementById('msThumb');
+            if (msThumb) {
+                msThumb.src = p.image;
+                document.getElementById('msTitle').innerText = p.name;
+                document.getElementById('msSubtitle').innerText = p.subtitle;
+                const msStock = document.getElementById('msStockIndicator');
+                const msBtn = document.getElementById('msAddToCartBtn');
+                if (p.inStock) {
+                    msStock.className = 'stock-badge-inline';
+                    msStock.innerText = 'Còn hàng sẵn sàng giao';
+                    msBtn.disabled = false;
+                    msBtn.innerText = 'Thêm vào giỏ';
+                } else {
+                    msStock.className = 'stock-badge-inline out';
+                    msStock.innerText = 'Tạm thời hết hàng (Sắp có lại)';
+                    msBtn.disabled = true;
+                    msBtn.innerText = 'Sản phẩm đã hết hàng';
+                }
+            }
         }
 
         function addProductToCart() {
-            if(!currentSelectedProduct.inStock) return;
+            if (!currentSelectedProduct.inStock) return;
             const existingIndex = cartItems.findIndex(item => item.name === currentSelectedProduct.name && item.weight === currentSelectedWeight);
-            if(existingIndex > -1) {
+            if (existingIndex > -1) {
                 cartItems[existingIndex].qty += 1;
             } else {
                 cartItems.push({
@@ -3867,6 +4064,7 @@
                     image: currentSelectedProduct.image
                 });
             }
+            saveLS(STORAGE_KEYS.cart, cartItems);
             updateCartBadge(true);
             showToast(`Đã thêm ${currentSelectedProduct.name} (${currentSelectedWeight})`);
             openSmartCartModal();
@@ -3876,7 +4074,6 @@
             renderSmartCartItems();
             document.getElementById('smartCartOverlay').classList.add('open');
         }
-
         function closeSmartCartModal() {
             document.getElementById('smartCartOverlay').classList.remove('open');
         }
@@ -3906,7 +4103,7 @@
             const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
             subtitleCount.innerText = `${totalQty} sản phẩm đã chọn`;
 
-            if(cartItems.length === 0) {
+            if (cartItems.length === 0) {
                 container.innerHTML = `
                     <div style="text-align: center; color: var(--text-muted); padding: 32px 12px;">
                         <div style="font-size: 34px; margin-bottom: 8px;">🧼</div>
@@ -3922,39 +4119,37 @@
                 return;
             }
 
-            container.innerHTML = cartItems.map((item, idx) => {
-                return `
-                    <div class="smart-cart-item">
-                        <img src="${item.image}" class="smart-cart-thumb" alt="">
-                        <div class="smart-cart-info">
-                            <div class="smart-cart-name">${item.name}</div>
-                            <div class="smart-cart-pack">Quy cách: ${item.weight}</div>
-                            <div class="smart-cart-unit-price">${(item.price * item.qty).toLocaleString()} đ</div>
-                        </div>
-                        <div class="smart-qty-pill">
-                            <button type="button" class="qty-dec-btn" data-index="${idx}">-</button>
-                            <span>${item.qty}</span>
-                            <button type="button" class="qty-inc-btn" data-index="${idx}">+</button>
-                        </div>
-                        <button type="button" class="smart-del-btn cart-remove-btn" data-index="${idx}" title="Xóa sản phẩm">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
-                        </button>
+            container.innerHTML = cartItems.map((item, idx) => `
+                <div class="smart-cart-item">
+                    <img src="${item.image}" class="smart-cart-thumb" alt="">
+                    <div class="smart-cart-info">
+                        <div class="smart-cart-name">${item.name}</div>
+                        <div class="smart-cart-pack">Quy cách: ${item.weight}</div>
+                        <div class="smart-cart-unit-price">${(item.price * item.qty).toLocaleString('vi-VN')} đ</div>
                     </div>
-                `;
-            }).join('');
+                    <div class="smart-qty-pill">
+                        <button type="button" class="qty-dec-btn" data-index="${idx}">-</button>
+                        <span>${item.qty}</span>
+                        <button type="button" class="qty-inc-btn" data-index="${idx}">+</button>
+                    </div>
+                    <button type="button" class="smart-del-btn cart-remove-btn" data-index="${idx}" title="Xóa sản phẩm">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                    </button>
+                </div>
+            `).join('');
 
             const { subtotal, discountPercent, discountAmount, finalTotal } = getCartTotals();
 
-            document.getElementById('drawerSubtotalPrice').innerText = subtotal.toLocaleString() + ' đ';
+            document.getElementById('drawerSubtotalPrice').innerText = subtotal.toLocaleString('vi-VN') + ' đ';
             const discountRow = document.getElementById('drawerDiscountRow');
             if (appliedPromo && discountAmount > 0) {
                 discountRow.style.display = 'flex';
                 document.getElementById('drawerDiscountLabel').innerText = `Mã ${appliedPromo.code} (-${discountPercent}%)`;
-                document.getElementById('drawerDiscountAmount').innerText = '-' + discountAmount.toLocaleString() + ' đ';
+                document.getElementById('drawerDiscountAmount').innerText = '-' + discountAmount.toLocaleString('vi-VN') + ' đ';
             } else {
                 discountRow.style.display = 'none';
             }
-            document.getElementById('drawerTotalPrice').innerText = finalTotal.toLocaleString() + ' đ';
+            document.getElementById('drawerTotalPrice').innerText = finalTotal.toLocaleString('vi-VN') + ' đ';
 
             if (finalTotal >= 80000) {
                 perkText.innerText = '🎁 Tuyệt vời! Đơn hàng được Freeship + Tặng túi lưới tạo bọt';
@@ -3963,42 +4158,39 @@
             } else {
                 const remain = 80000 - finalTotal;
                 const pct = Math.min(100, Math.round((finalTotal / 80000) * 100));
-                perkText.innerText = `🚚 Freeship sẵn sàng! Mua thêm ${remain.toLocaleString()}đ nhận túi lưới tạo bọt`;
+                perkText.innerText = `🚚 Freeship sẵn sàng! Mua thêm ${remain.toLocaleString('vi-VN')}đ nhận túi lưới tạo bọt`;
                 perkPercent.innerText = pct + '%';
                 perkFill.style.width = pct + '%';
             }
 
             container.querySelectorAll('.qty-dec-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    const idx = parseInt(this.getAttribute('data-index'));
-                    changeCartQty(idx, -1);
+                    changeCartQty(parseInt(this.getAttribute('data-index'), 10), -1);
                 });
             });
-
             container.querySelectorAll('.qty-inc-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    const idx = parseInt(this.getAttribute('data-index'));
-                    changeCartQty(idx, 1);
+                    changeCartQty(parseInt(this.getAttribute('data-index'), 10), 1);
                 });
             });
-
             container.querySelectorAll('.cart-remove-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
-                    const idx = parseInt(this.getAttribute('data-index'));
-                    removeCartItem(idx);
+                    removeCartItem(parseInt(this.getAttribute('data-index'), 10));
                 });
             });
         }
 
         function changeCartQty(index, delta) {
             cartItems[index].qty += delta;
-            if(cartItems[index].qty <= 0) cartItems.splice(index, 1);
+            if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+            saveLS(STORAGE_KEYS.cart, cartItems);
             updateCartBadge();
             renderSmartCartItems();
         }
 
         function removeCartItem(index) {
             cartItems.splice(index, 1);
+            saveLS(STORAGE_KEYS.cart, cartItems);
             updateCartBadge();
             renderSmartCartItems();
         }
@@ -4007,11 +4199,11 @@
             closeSmartCartModal();
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if(viewName === 'shop') {
+            if (viewName === 'shop') {
                 document.getElementById('shopView').classList.add('active');
                 document.getElementById('checkoutView').classList.remove('active');
-            } else if(viewName === 'checkout') {
-                if(cartItems.length === 0) {
+            } else if (viewName === 'checkout') {
+                if (cartItems.length === 0) {
                     alert('Giỏ hàng trống! Vui lòng thêm sản phẩm vào giỏ trước.');
                     return;
                 }
@@ -4033,44 +4225,66 @@
         function renderCheckoutSummary() {
             const container = document.getElementById('checkoutItemsListContainer');
             const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
-
             document.getElementById('checkoutItemCountLabel').innerText = totalQty + ' sản phẩm';
 
-            container.innerHTML = cartItems.map(item => {
-                return `
-                    <div class="checkout-product-row">
-                        <div>
-                            <div style="font-weight: 600; font-size: 13px;">${item.name} (${item.weight})</div>
-                            <div style="font-size: 11px; color: var(--text-muted);">Số lượng: ${item.qty}</div>
-                        </div>
-                        <div style="font-weight: 700; font-size: 13px;">${(item.price * item.qty).toLocaleString()} đ</div>
+            container.innerHTML = cartItems.map(item => `
+                <div class="checkout-product-row">
+                    <div>
+                        <div style="font-weight: 600; font-size: 13px;">${item.name} (${item.weight})</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Số lượng: ${item.qty}</div>
                     </div>
-                `;
-            }).join('');
+                    <div style="font-weight: 700; font-size: 13px;">${(item.price * item.qty).toLocaleString('vi-VN')} đ</div>
+                </div>
+            `).join('');
 
             const { subtotal, discountPercent, discountAmount, finalTotal } = getCartTotals();
             const discountRow = document.getElementById('checkoutDiscountRow');
             if (appliedPromo && discountAmount > 0) {
                 discountRow.style.display = 'flex';
-                document.getElementById('checkoutDiscountLabel').innerText = `Mã ưu đãi (${appliedPromo.code} -${discountPercent}%)`;
-                document.getElementById('checkoutDiscountAmount').innerText = '-' + discountAmount.toLocaleString() + ' đ';
+                document.getElementById('checkoutDiscountLabel').innerText = `Mã giảm giá (${appliedPromo.code} -${discountPercent}%)`;
+                document.getElementById('checkoutDiscountAmount').innerText = '-' + discountAmount.toLocaleString('vi-VN') + ' đ';
             } else {
                 discountRow.style.display = 'none';
             }
 
-            const formattedTotal = finalTotal.toLocaleString() + ' đ';
-            document.getElementById('summarySubtotal').innerText = subtotal.toLocaleString() + ' đ';
+            const formattedTotal = finalTotal.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('summarySubtotal').innerText = subtotal.toLocaleString('vi-VN') + ' đ';
             document.getElementById('summaryTotalAmount').innerText = formattedTotal;
             document.getElementById('payBtnAmountLabel').innerText = formattedTotal;
             document.getElementById('qrAmountDisplay').innerText = formattedTotal;
+            updateDynamicQrImage(finalTotal, currentActiveOrderId);
         }
 
         function completeCheckoutOrder() {
             const processingOverlay = document.getElementById('processingOverlay');
             processingOverlay.classList.add('active');
 
+            const { subtotal, discountPercent, discountAmount, finalTotal } = getCartTotals();
+            const now = new Date();
+            const createdAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} · ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
+            const newOrder = {
+                id: currentActiveOrderId,
+                createdAt,
+                method: selectedPaymentMethod,
+                items: cartItems.map(i => ({ ...i })),
+                address: { ...shippingAddress },
+                subtotal,
+                promoCode: appliedPromo ? appliedPromo.code : null,
+                discountPercent,
+                discountAmount,
+                total: finalTotal
+            };
+
             setTimeout(() => {
                 processingOverlay.classList.remove('active');
+                orderHistory.unshift(newOrder);
+                saveLS(STORAGE_KEYS.orders, orderHistory);
+                updateOrdersBadge();
+
+                lastCompletedOrderSummary = buildOrderSummaryText(newOrder);
+                document.getElementById('orderSummaryPreviewBox').innerText = lastCompletedOrderSummary;
+
                 document.getElementById('checkoutFormContent').style.display = 'none';
                 document.getElementById('successScreenContent').style.display = 'block';
                 document.getElementById('stepIndicator2').classList.remove('active');
@@ -4078,29 +4292,56 @@
                 document.getElementById('stepIndicator3').classList.add('active');
                 document.getElementById('successOrderId').innerText = currentActiveOrderId;
 
-                const qrNoticeBox = document.getElementById('qrSuccessNoticeBox');
-                if (selectedPaymentMethod === 'qr') {
-                    qrNoticeBox.style.display = 'block';
-                } else {
-                    qrNoticeBox.style.display = 'none';
-                }
+                document.getElementById('qrSuccessNoticeBox').style.display = selectedPaymentMethod === 'qr' ? 'block' : 'none';
 
                 cartItems = [];
                 appliedPromo = null;
+                saveLS(STORAGE_KEYS.cart, cartItems);
+                saveLS(STORAGE_KEYS.promo, null);
                 const promoInput = document.getElementById('promoCodeInput');
                 const promoStatus = document.getElementById('promoStatusMsg');
                 if (promoInput) promoInput.value = '';
                 if (promoStatus) promoStatus.innerText = '';
                 updateCartBadge();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 1600);
+            }, 1200);
+        }
+
+        // Tự động tính lại điểm trung bình & thanh phần trăm 1–5 sao
+        function updateReviewSummaryAndBars() {
+            const total = reviewsList.length;
+            const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            let sum = 0;
+
+            reviewsList.forEach(r => {
+                const s = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
+                counts[s]++;
+                sum += s;
+            });
+
+            const avg = total > 0 ? (sum / total) : 5;
+            document.getElementById('avgRatingDisplay').innerText = avg.toFixed(1);
+            const fullStars = Math.round(avg);
+            document.getElementById('avgStarsDisplay').innerText = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+            document.getElementById('totalReviewsCountText').innerText = `Dựa trên ${total} đánh giá thực tế`;
+
+            const barsContainer = document.getElementById('ratingBarsContainer');
+            barsContainer.innerHTML = [5, 4, 3, 2, 1].map(star => {
+                const pct = total > 0 ? Math.round((counts[star] / total) * 100) : 0;
+                return `
+                    <div class="rating-bar-row">
+                        <span>${star} sao</span>
+                        <div class="bar-bg"><div class="bar-fill" style="width: ${pct}%;"></div></div>
+                        <span style="width: 34px; text-align: right;">${pct}%</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderReviews(list) {
             const grid = document.getElementById('reviewsGrid');
-            document.getElementById('totalReviewsCountText').innerText = `Dựa trên ${reviewsList.length} đánh giá thực tế`;
             if (list.length === 0) {
-                grid.innerHTML = `<div style="grid-column: span 2; text-align:center; padding: 22px; color: var(--text-muted);">Chưa có đánh giá nào ở mức sao này.</div>`;
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 22px; color: var(--text-muted);">Chưa có đánh giá nào ở mức sao này.</div>`;
                 return;
             }
 
@@ -4121,11 +4362,11 @@
         }
 
         function filterReviews(criteria) {
-            if(criteria === 'all') {
+            if (criteria === 'all') {
                 renderReviews(reviewsList);
             } else {
-                const starNum = parseInt(criteria);
-                renderReviews(reviewsList.filter(r => r.stars === starNum));
+                const starNum = parseInt(criteria, 10);
+                renderReviews(reviewsList.filter(r => parseInt(r.stars, 10) === starNum));
             }
         }
 
@@ -4134,55 +4375,39 @@
 
         function submitNewReview(e) {
             e.preventDefault();
-            const starsVal = parseInt(document.getElementById('revStarsSelect').value);
+            const starsVal = parseInt(document.getElementById('revStarsSelect').value, 10);
             reviewsList.unshift({
-                id: reviewsList.length + 1,
-                name: document.getElementById('revNameInput').value,
+                id: Date.now(),
+                name: document.getElementById('revNameInput').value.trim(),
                 product: document.getElementById('revProductSelect').value,
                 stars: starsVal,
                 date: "Vừa xong",
-                comment: document.getElementById('revCommentInput').value,
-                shopReply: starsVal >= 4 
-                    ? "Cảm ơn đánh giá tích cực của bạn dành cho Xà Bông Handmade ✓!" 
+                comment: document.getElementById('revCommentInput').value.trim(),
+                shopReply: starsVal >= 4
+                    ? "Cảm ơn đánh giá tích cực của bạn dành cho Xà Bông Handmade ✓!"
                     : "Xà Bông Handmade ✓ xin ghi nhận góp ý của bạn để cải thiện sản phẩm tốt hơn."
             });
-            renderReviews(reviewsList);
+            saveLS(STORAGE_KEYS.reviews, reviewsList);
+            updateReviewSummaryAndBars();
+            filterReviews(currentReviewFilter);
             closeReviewModal();
             showToast('Cảm ơn bạn đã gửi đánh giá!');
             document.getElementById('revNameInput').value = '';
             document.getElementById('revCommentInput').value = '';
         }
 
-        function executeSearch() {
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            renderProducts(products.filter(p => 
-                p.name.toLowerCase().includes(query) || 
-                p.subtitle.toLowerCase().includes(query) || 
-                p.description.toLowerCase().includes(query)
-            ));
-        }
-
-        function updatePriceFilter(val) {
-            document.getElementById('maxPriceLbl').innerText = parseInt(val).toLocaleString() + ' đ';
-            renderProducts(products.filter(p => p.price <= parseInt(val)));
-        }
-
         function resetFilters() {
             document.getElementById('searchInput').value = '';
-            document.getElementById('priceRange').value = 150000;
-            document.getElementById('maxPriceLbl').innerText = '150.000 đ';
-            renderProducts(products);
-        }
-
-        function sortProducts() {
-            const val = document.getElementById('sortSelect').value;
-            let sorted = [...products];
-            if(val === 'price-asc') sorted.sort((a,b) => a.price - b.price);
-            renderProducts(sorted);
+            document.getElementById('priceRange').value = 40000;
+            document.getElementById('maxPriceLbl').innerText = '40.000 đ';
+            document.getElementById('sortSelect').value = 'popular';
+            document.querySelectorAll('.ingredient-checkbox').forEach(cb => cb.checked = true);
+            refreshProductGrid();
         }
 
         function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
     </script>
 </body>
