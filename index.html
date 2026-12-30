@@ -353,7 +353,6 @@
             }
         }
 
-
         /* ================= CHỦ ĐỀ ĐA MÙA (BOTANICAL & TẾT 2027) ================= */
         [data-season="botanical"] {
             --bg-color: #F4F8F4;
@@ -1136,7 +1135,7 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: rgba(36, 25, 20, 0.82);
+            background: rgba(27, 94, 32, 0.9);
             backdrop-filter: blur(4px);
             color: white;
             font-size: 10.5px;
@@ -2496,7 +2495,7 @@
                 </div>
                 <div class="search-input-group">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    <input type="text" id="searchInput" placeholder="Tìm sản phẩm xà phòng (dầu dừa, xơ mướp, mướp đắng, trà xanh...)...">
+                    <input type="text" id="searchInput" placeholder="Tìm sản phẩm xà phòng (dầu dừa, xà phòng dừa, mướp đắng, trà xanh...)...">
                     <button class="search-btn" id="searchExecBtn" type="button">Tìm &rarr;</button>
                 </div>
             </div>
@@ -2632,7 +2631,7 @@
                         <ul class="stem-list-mini">
                             <li><strong>Glycerin tự nhiên:</strong> Hỗ trợ giữ ẩm, hạn chế khô da</li>
                             <li><strong>Trà xanh & Mướp đắng:</strong> EGCG chống oxy hóa & Vitamin C làm dịu da</li>
-                            <li><strong>Xơ mướp:</strong> Tẩy tế bào chết vật lý nhẹ nhàng</li>
+                            <li><strong>Hương dừa & hoa thảo mộc:</strong> Tạo hình nghệ thuật, dịu nhẹ</li>
                         </ul>
                     </div>
 
@@ -2915,7 +2914,7 @@
             <div class="smart-cart-body" id="cartDrawerItemsList"></div>
 
             <div class="smart-cart-footer">
-                <!-- Ô nhập mã giảm giá (đã ẩn nút bấm nhanh để giữ bí mật cho minigame livestream) -->
+                <!-- Ô nhập mã giảm giá -->
                 <div class="promo-box-in-cart" style="margin-bottom: 12px;">
                     <div class="promo-input-row">
                         <input type="text" id="promoCodeInput" class="promo-code-input" placeholder="Nhập mã giảm giá (nếu có)...">
@@ -2998,7 +2997,7 @@
                     <label>Sản phẩm trải nghiệm</label>
                     <select id="revProductSelect">
                         <option value="Xà Phòng Handmade Dầu Dừa Tự Nhiên">Xà Phòng Handmade Dầu Dừa Tự Nhiên</option>
-                        <option value="Xà Bông Xơ Mướp">Xà Bông Xơ Mướp</option>
+                        <option value="XÀ PHÒNG DỪA – HƯƠNG SẮC THIÊN NHIÊN">XÀ PHÒNG DỪA – HƯƠNG SẮC THIÊN NHIÊN</option>
                         <option value="Xà Bông Mướp Đắng Tự Nhiên">Xà Bông Mướp Đắng Tự Nhiên</option>
                         <option value="Xà Bông Bạc Hà Trà Xanh">Xà Bông Bạc Hà Trà Xanh</option>
                     </select>
@@ -3081,17 +3080,15 @@
     <!-- JavaScript Application Logic -->
     <script>
         const STORAGE_KEYS = {
-            cart: 'xbhm_cart_v2',
+            cart: 'xbhm_cart_v3',
             promo: 'xbhm_promo_v2',
-            reviews: 'xbhm_reviews_v2',
+            reviews: 'xbhm_reviews_v3',
             orders: 'xbhm_orders_v2',
             address: 'xbhm_address_v2',
             theme: 'xbhm-theme',
             season: 'xbhm-season'
         };
 
-        // Cấu hình VietQR động: điền bankCode (vd: 'MB', 'VCB', 'BIDV', 'TCB'...), accountNo, accountName
-        // và đổi enabled: true để tự sinh QR theo đúng số tiền sau giảm giá & mã đơn hàng.
         const VIETQR_CONFIG = {
             enabled: true,
             bankCode: "TCB",
@@ -3140,6 +3137,7 @@
                 ],
                 rating: 5,
                 inStock: true,
+                stock: 120,
                 soldCount: 48,
                 image: "https://cdn.phototourl.com/anon/2026-12-23-2a5380d8-3da9-4090-996c-79e4db9f739e.png",
                 subtitle: "Làm từ chất béo thực vật (dầu dừa, dầu ô liu, bơ hạt mỡ) & sáp ong tự nhiên",
@@ -3147,25 +3145,26 @@
             },
             {
                 id: 2,
-                tag: "Hết hàng",
-                badgeClass: "sold-out",
-                name: "Xà Bông Xơ Mướp",
-                category: "Tẩy tế bào chết dịu nhẹ & Sáng da",
-                ingredients: ["dau-dua-oliu", "xo-muop-muop-dang"],
-                price: 35000,
+                tag: "🥥 Còn 100 bánh",
+                badgeClass: "",
+                name: "XÀ PHÒNG DỪA – HƯƠNG SẮC THIÊN NHIÊN",
+                category: "Hương dừa dịu nhẹ – Vẻ đẹp từ thiên nhiên",
+                ingredients: ["dau-dua-oliu", "bo-hat-mo-sap-ong"],
+                price: 30000,
                 packPrices: [
-                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 35000 },
-                    { label: "2 Bánh", short: "2 Bánh", price: 65000 },
-                    { label: "3 Bánh", short: "3 Bánh", price: 95000 },
-                    { label: "4 Bánh", short: "4 Bánh", price: 125000 },
-                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 150000 }
+                    { label: "1 Bánh (90g)", short: "1 Bánh (90g)", price: 30000 },
+                    { label: "2 Bánh", short: "2 Bánh", price: 55000 },
+                    { label: "3 Bánh", short: "3 Bánh", price: 80000 },
+                    { label: "4 Bánh", short: "4 Bánh", price: 105000 },
+                    { label: "5 Bánh", short: "5 Bánh (Tiết kiệm nhất)", price: 125000 }
                 ],
                 rating: 5,
-                inStock: false,
+                inStock: true,
+                stock: 100,
                 soldCount: 34,
-                image: "https://cdn.phototourl.com/anon/2026-11-17-bef8eee2-9116-4045-bc02-c83a500c31c2.jpg",
-                subtitle: "Xơ mướp tự nhiên kết hợp phôi xà phòng dầu dừa & dầu ô liu",
-                description: "Sự kết hợp hoàn hảo giữa sợi xơ mướp tự nhiên mềm mại và xà phòng thảo mộc giúp massage thư giãn, loại bỏ tế bào chết nhẹ nhàng và làm thông thoáng lỗ chân lông."
+                image: "https://cdn.phototourl.com/anon/2026-12-30-b25b0c89-db0b-4bc8-a978-80d6a5dea133.jpg",
+                subtitle: "Hương dừa dịu nhẹ – Vẻ đẹp từ thiên nhiên.",
+                description: "Xà phòng dừa được lấy cảm hứng từ những nguyên liệu thiên nhiên, mang vẻ đẹp mộc mạc và tinh tế. Sản phẩm có màu trắng ngà dịu nhẹ, được tạo hình thành những chiếc bánh donut độc đáo và trang trí bằng hoa hồng đỏ, hoa cúc trắng cùng lá xanh tươi mát. Với thành phần từ dừa, sản phẩm hướng đến sự gần gũi với thiên nhiên và chăm sóc làn da. Cách tạo hình và trang trí sáng tạo giúp những bánh xà phòng thông thường trở thành một tác phẩm nghệ thuật đẹp mắt."
             },
             {
                 id: 3,
@@ -3184,6 +3183,7 @@
                 ],
                 rating: 4,
                 inStock: false,
+                stock: 0,
                 soldCount: 39,
                 image: "https://cdn.phototourl.com/anon/2026-11-17-4a7b9ed2-824a-4090-9fe6-e3acbf0e9731.jpg",
                 subtitle: "Tinh chất mướp đắng tươi & dầu thực vật nguyên chất",
@@ -3206,6 +3206,7 @@
                 ],
                 rating: 5,
                 inStock: false,
+                stock: 0,
                 soldCount: 45,
                 image: "https://cdn.phototourl.com/anon/2026-11-17-ad107c0e-a35e-423d-ab94-673165fa72da.webp",
                 subtitle: "Lá trà xanh nguyên chất kết hợp tinh dầu bạc hà mát lạnh",
@@ -3226,11 +3227,11 @@
             {
                 id: 2,
                 name: "Trần Quốc Bảo",
-                product: "Xà Bông Xơ Mướp",
+                product: "XÀ PHÒNG DỪA – HƯƠNG SẮC THIÊN NHIÊN",
                 stars: 5,
                 date: "2 ngày trước",
-                comment: "Bánh xà bông xơ mướp tắm cực thích luôn, sợi xơ mướp mềm giúp tẩy da chết nhẹ nhàng mà không bị rát. Rất mong shop sớm làm mẻ mới để đặt thêm 3 bánh.",
-                shopReply: "Cảm ơn bạn đã yêu thích Xà Bông Xơ Mướp! Shop đang phơi mẻ mới và sẽ mở bán lại sớm nhất ạ."
+                comment: "Tạo hình donut trang trí hoa hồng đỏ và hoa cúc trắng nhìn như tác phẩm nghệ thuật luôn, hương dừa dịu nhẹ rất thích.",
+                shopReply: "Cảm ơn bạn đã yêu thích Xà Phòng Dừa – Hương Sắc Thiên Nhiên! Shop đang sẵn 100 bánh phục vụ bạn ạ."
             },
             {
                 id: 3,
@@ -3262,11 +3263,11 @@
             {
                 id: 6,
                 name: "Đặng Minh Quân",
-                product: "Xà Bông Xơ Mướp",
+                product: "XÀ PHÒNG DỪA – HƯƠNG SẮC THIÊN NHIÊN",
                 stars: 5,
                 date: "1 tuần trước",
-                comment: "Thiết kế xơ mướp nằm gọn trong bánh xà phòng rất tiện, vừa tạo bọt nhiều vừa sạch sâu vùng khuỷu tay và lưng.",
-                shopReply: "Cảm ơn anh Quân đã để lại đánh giá chi tiết cho Xà Bông Xơ Mướp!"
+                comment: "Đặt làm quà tặng rất sang, màu trắng ngà dịu nhẹ và mùi dừa tự nhiên.",
+                shopReply: "Cảm ơn anh Quân đã để lại đánh giá chi tiết cho Xà Phòng Dừa!"
             },
             {
                 id: 7,
@@ -3305,7 +3306,6 @@
             address: "Số 12, Đường Mẫu, Phường Bến Thành, TP. Hồ Chí Minh"
         };
 
-        // Helpers lưu/đọc localStorage an toàn
         function loadLS(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
@@ -3336,13 +3336,12 @@
         let currentReviewFilter = "all";
         let toastTimer = null;
 
-        // Dữ liệu popup mua hàng góc trái dưới
         const fakePurchaseFeed = [
             { ho: "Nguyễn", ten: "Anh", productId: 1, time: "2 phút trước" },
             { ho: "Trần", ten: "Bảo", productId: 2, time: "5 phút trước" },
             { ho: "Lê", ten: "Hà", productId: 4, time: "8 phút trước" },
             { ho: "Phạm", ten: "Nam", productId: 1, time: "11 phút trước" },
-            { ho: "Vũ", ten: "Thảo", productId: 3, time: "14 phút trước" },
+            { ho: "Vũ", ten: "Thảo", productId: 2, time: "14 phút trước" },
             { ho: "Đặng", ten: "Quân", productId: 1, time: "17 phút trước" },
             { ho: "Hoàng", ten: "Diệp", productId: 2, time: "21 phút trước" },
             { ho: "Bùi", ten: "Kiệt", productId: 1, time: "25 phút trước" },
@@ -3442,7 +3441,6 @@
                 });
             });
 
-            // Sync Mobile Bottom Sheet
             const msWeightContainer = document.getElementById('msWeightButtonsContainer');
             if (msWeightContainer) {
                 msWeightContainer.innerHTML = packs.map((pk, idx) => `
@@ -3650,7 +3648,6 @@
             document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
         }
 
-        // Đồng hồ thời gian thực, lời chào & đếm ngược đến 20:00 (Livestream)
         function updateRealtimeClockAndGreeting() {
             const now = new Date();
             const hours = now.getHours();
@@ -3673,7 +3670,6 @@
             document.getElementById('greetingMessage').innerText = greeting;
             document.getElementById('realtimeClockDisplay').innerText = `${hoursStr}:${minutes}:${seconds} · ${dayName}, ${day}/${month}/${year}`;
 
-            // Đếm ngược Livestream 20:00 - 21:30 hàng ngày
             const liveStart = new Date(now);
             liveStart.setHours(20, 0, 0, 0);
             const liveEnd = new Date(now);
@@ -3795,7 +3791,6 @@
                 applySeason(this.value, true);
             });
 
-            // Mobile Bottom Sheet listeners
             const msOverlay = document.getElementById('mobileVariantOverlay');
             document.getElementById('closeMobileSheetBtn').addEventListener('click', closeMobileVariantSheet);
             msOverlay.addEventListener('click', function(e) {
@@ -3814,7 +3809,6 @@
             updateCartBadge();
             updateSidebarDetails(currentSelectedProduct);
 
-            // Lịch sử đơn hàng
             document.getElementById('openOrdersBtn').addEventListener('click', function() {
                 renderOrdersHistoryModal();
                 document.getElementById('ordersHistoryModal').classList.add('open');
@@ -3823,7 +3817,6 @@
                 document.getElementById('ordersHistoryModal').classList.remove('open');
             });
 
-            // Sự kiện mã giảm giá
             document.getElementById('applyPromoBtn').addEventListener('click', function() {
                 applyPromoCode(document.getElementById('promoCodeInput').value);
             });
@@ -3834,7 +3827,6 @@
                 }
             });
 
-            // Nút Liên Hệ Zalo
             document.getElementById('openContactFooterBtn').addEventListener('click', function() {
                 document.getElementById('contactZaloModal').classList.add('open');
             });
@@ -3850,7 +3842,6 @@
                 });
             });
 
-            // Sao chép tóm tắt đơn & Zalo ở màn hình đặt hàng thành công
             document.getElementById('copyOrderSummaryBtn').addEventListener('click', function() {
                 const btn = this;
                 copyTextSafe(lastCompletedOrderSummary, () => {
@@ -3868,7 +3859,6 @@
                 });
             });
 
-            // Giỏ hàng thông minh
             const smartCartOverlay = document.getElementById('smartCartOverlay');
             document.getElementById('openCartBtn').addEventListener('click', openSmartCartModal);
             document.getElementById('closeCartBtn').addEventListener('click', closeSmartCartModal);
@@ -3879,7 +3869,6 @@
                 switchView('checkout');
             });
 
-            // Thêm vào giỏ
             document.getElementById('addToCartMainBtn').addEventListener('click', function() {
                 if (currentSelectedProduct.inStock) {
                     addProductToCart();
@@ -3888,7 +3877,6 @@
                 }
             });
 
-            // Bộ lọc kết hợp (search + ingredient checkboxes + price + sort)
             document.getElementById('searchExecBtn').addEventListener('click', refreshProductGrid);
             document.getElementById('searchInput').addEventListener('input', refreshProductGrid);
             document.getElementById('resetFilterBtn').addEventListener('click', resetFilters);
@@ -3901,7 +3889,6 @@
                 cb.addEventListener('change', refreshProductGrid);
             });
 
-            // Địa chỉ nhận hàng
             document.getElementById('openEditAddressBtn').addEventListener('click', function() {
                 document.getElementById('editAddressModal').classList.add('open');
             });
@@ -3921,7 +3908,6 @@
                 showToast('Đã cập nhật địa chỉ nhận hàng!');
             });
 
-            // Đánh giá
             document.getElementById('openReviewModalBtn').addEventListener('click', openReviewModal);
             document.getElementById('closeModalBtn').addEventListener('click', closeReviewModal);
             document.getElementById('reviewForm').addEventListener('submit', submitNewReview);
@@ -3935,7 +3921,6 @@
                 });
             });
 
-            // Chuyển view & thanh toán
             document.getElementById('backToShopFromCheckout').addEventListener('click', function(e) {
                 e.preventDefault();
                 switchView('shop');
@@ -3976,7 +3961,7 @@
                         <div>
                             <div class="product-tag-small">${p.category}</div>
                             <div class="product-name">${p.name}</div>
-                            <div class="product-sales-count">🔥 Đã bán: ${p.soldCount} lượt</div>
+                            <div class="product-sales-count">🔥 Đã bán: ${p.soldCount} lượt${typeof p.stock === 'number' && p.inStock ? ` · Tồn kho: ${p.stock}` : ''}</div>
                             <div class="product-desc-short">${p.description}</div>
                             <div class="product-price">Chỉ từ ${p.price.toLocaleString('vi-VN')} đ / 1 bánh (90g)</div>
                         </div>
@@ -4018,7 +4003,7 @@
 
             if (p.inStock) {
                 stockIndicator.className = 'stock-badge-inline';
-                stockIndicator.innerText = 'Còn hàng sẵn sàng giao';
+                stockIndicator.innerText = p.stock ? `Còn ${p.stock} sản phẩm sẵn sàng giao` : 'Còn hàng sẵn sàng giao';
                 addToCartBtn.disabled = false;
                 addToCartBtn.innerText = 'Thêm vào giỏ';
             } else {
@@ -4037,7 +4022,7 @@
                 const msBtn = document.getElementById('msAddToCartBtn');
                 if (p.inStock) {
                     msStock.className = 'stock-badge-inline';
-                    msStock.innerText = 'Còn hàng sẵn sàng giao';
+                    msStock.innerText = p.stock ? `Còn ${p.stock} sản phẩm sẵn sàng giao` : 'Còn hàng sẵn sàng giao';
                     msBtn.disabled = false;
                     msBtn.innerText = 'Thêm vào giỏ';
                 } else {
@@ -4307,7 +4292,6 @@
             }, 1200);
         }
 
-        // Tự động tính lại điểm trung bình & thanh phần trăm 1–5 sao
         function updateReviewSummaryAndBars() {
             const total = reviewsList.length;
             const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
